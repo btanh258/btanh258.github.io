@@ -182,7 +182,29 @@ header .wrap{width:94%}.lang{gap:9px}.lang img{width:18px;height:12px}.brand{fon
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
 @page{size:A4;margin:13mm}
+#cae summary{font-size:16px;min-height:60px}
+.study{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:26px 0;border-block:1px solid #ffffff30}
+.study p,.method p{color:#c7dbea;margin-top:10px}
+.study table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.study th,.study td{text-align:right;padding:6px 0;border-bottom:1px solid #ffffff25}
+.study th:first-child,.study caption{text-align:left}
+.study caption{color:#c7dbea;font-size:13px}
+.study th{font-weight:600}
+.study thead th:nth-child(2){color:#55e3ff}
+.study thead th:last-child{color:#ffbd66}
+.study label{display:flex;justify-content:space-between;font-weight:600;margin-top:16px}
+#probe{width:100%;accent-color:#83dbff;min-height:32px;margin:8px 0 0}
+#reading{min-height:3.4em}
+.method{max-width:80ch;padding:24px 0 34px}
+.build-notes{border-top:1px solid var(--rule);margin-top:32px;padding-top:26px}
+.build-notes h3{margin-bottom:12px}
+.build-notes details{border-bottom:1px solid var(--rule)}
+.build-notes summary{font-weight:600;min-height:50px;padding:10px 0;font-size:15px}
+.build-notes p{max-width:78ch;line-height:1.8;font-size:15px;color:var(--muted);padding:2px 0 18px 28px}
+.software-links{display:flex;flex-wrap:wrap;gap:12px 25px;padding:0 0 20px 28px}
+@media(max-width:700px){.study{display:block}.study table{margin-top:12px}#cae summary{justify-content:start;font-size:15px}.experiment select{margin:6px 0;max-width:100%}}
 @media print{
+.build-notes{display:none}
 :root{--paper:white!important;--ink:#10233d!important;--muted:#334961!important;--blue:#075aa9!important;--rule:#d9e3ee!important;color-scheme:light!important}
 header,.simulation,.lab,.actions,.gallery,.timeline summary,.split>div:first-child>p,.projects .out,.ico,dialog,footer h2,.hero:before{display:none!important}
 body{font:9pt/1.35 Be,sans-serif}.wrap{width:100%;max-width:none}

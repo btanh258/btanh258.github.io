@@ -188,3 +188,8 @@ footer.wrap{align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
+
+.project-links{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;margin:0 0 14px}
+#content .project-links .case-link{margin:0}
+#content .full-link{font-size:14px;min-height:40px;white-space:nowrap}
+#content .actions{flex-wrap:wrap}

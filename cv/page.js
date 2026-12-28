@@ -11,6 +11,9 @@
   apply(dark);
   try{localStorage.setItem('bta-theme',dark?'dark':'light')}catch{}
  };
+ const showStudy=()=>{if(location.hash==='#cae'){get('#cae').open=true;get('#cae').scrollIntoView({behavior:'instant'})}};
+ window.addEventListener('hashchange',showStudy);
+ showStudy();
  const box=get('dialog');
  document.querySelectorAll('button.gallery').forEach(el=>el.onclick=event=>{
   get('#gallery-name').textContent=el.dataset.title;

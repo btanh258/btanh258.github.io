@@ -1,0 +1,156 @@
+{
+  "updated": "2026-12-28T16:45Z",
+  "repos": {
+    "GoViet": {
+      "tag": "v2.1.5",
+      "bytes": 1292800,
+      "filename": "GoViet.exe",
+      "downloads": 189,
+      "releases": [
+        {
+          "tag": "v2.1.5",
+          "date": "2026-12-28",
+          "note": "Nhấp đúp vào một từ rồi nhấn Esc, kể cả khi Windows chọn luôn dấu cách phía sau. Gõ Việt khôi phục phần chữ và giữ nguyên khoảng trắng. Bạn cũng có thể bật hoặc tắt Tự thêm dấu ngay từ khay hệ thống."
+        },
+        {
+          "tag": "v2.1.4",
+          "date": "2026-12-28",
+          "note": "Biểu tượng ở khay hệ thống chỉ còn chữ V hoặc E. Bạn có thể nhìn nhanh để biết mình đang gõ tiếng Việt (V) hay tiếng Anh (E), kể cả khi biểu tượng chỉ rộng 16 px."
+        },
+        {
+          "tag": "v2.1.3",
+          "date": "2026-12-27",
+          "note": "Gõ exxe để viết exe ngay trong Telex. Bản 2.1.3 sửa lỗi bộ gõ chèn lại chữ x thứ hai khi bạn gõ tiếp e. Cách gõ này hoạt động cả khi bật và tắt Gõ liền có dấu."
+        }
+      ]
+    },
+    "ScreenShotTool": {
+      "tag": "v1.8.0",
+      "bytes": 4243456,
+      "filename": "ScreenShotTool.exe",
+      "downloads": 54,
+      "releases": [
+        {
+          "tag": "v1.8.0",
+          "date": "2026-12-27",
+          "note": "Chọn Tết Việt, Hoa ban Tây Bắc, Biển mùa hè, Thu lá vàng, Trung thu hoặc Giáng sinh. Bật Tự đổi theo mùa để chuyển chủ đề theo tháng. Bạn có thể chọn sáng, tối hoặc theo Windows độc lập với chủ đề."
+        },
+        {
+          "tag": "v1.7.0",
+          "date": "2026-12-26",
+          "note": "Sửa lỗi trên v1.6.9 khiến một lần nhấp chuột trái vừa lưu ảnh vừa mở thông báo Windows, kể cả thông báo chuyển tiếp từ Phone Link."
+        },
+        {
+          "tag": "v1.6.9",
+          "date": "2026-12-26",
+          "note": "Menu khay ChatGPT/Codex – Giữ lại vị trí menu Chromium khi nhấn Alt và kiểm tra các cạnh để loại phần đổ bóng khỏi vùng chọn."
+        }
+      ]
+    },
+    "TaskbarWidget": {
+      "tag": "v1.3.5",
+      "bytes": 1751552,
+      "filename": "TaskbarWidget.exe",
+      "downloads": 39,
+      "releases": [
+        {
+          "tag": "v1.3.5",
+          "date": "2026-12-28",
+          "note": "Đọc trực tiếp hoạt động ổ đĩa, GPU, VRAM và lưu lượng mạng qua API Windows. Widget dùng PDH dự phòng khi cần. Giải phóng bộ đệm đọc ổ đĩa khi rời Overview hoặc Tools nếu bạn đã ẩn Disk trên taskbar."
+        },
+        {
+          "tag": "v1.3.4",
+          "date": "2026-12-27",
+          "note": "Bổ sung kiểm thử với tên file tiếng Việt và nhiều độ dài đường dẫn, bao gồm bước thay EXE, mở lại và dọn file tạm. Giữ nguyên giao diện và cấu hình của v1.3.3."
+        },
+        {
+          "tag": "v1.3.3",
+          "date": "2026-12-27",
+          "note": "Đề mục như Updates, Support và System readings dùng Segoe UI Bold 16 px trên cả giao diện sáng và tối. Tên thiết bị, số đo, nhãn và giá trị cài đặt cùng dùng Segoe UI Semibold 15 px."
+        }
+      ]
+    },
+    "AutoClickTool": {
+      "tag": "v1.4.2",
+      "bytes": 8404480,
+      "filename": "AutoClickTool.exe",
+      "downloads": 54,
+      "releases": [
+        {
+          "tag": "v1.4.2",
+          "date": "2026-12-27",
+          "note": "Chế độ tối dùng nền xám than #1B1B1D cho cả thanh tiêu đề và cửa sổ. Các ô tên, tên tệp và nút thao tác thẳng hàng. Tên quá dài được rút gọn bằng dấu … khi bạn không chỉnh sửa. Di chuột lên ô để xem tên đầy đủ."
+        },
+        {
+          "tag": "v1.4.1",
+          "date": "2026-12-27",
+          "note": "Biểu tượng con trỏ có nền xanh nhạt bo góc giống trên thanh tiêu đề, giúp bạn dễ nhận ra AutoClickTool trên nền tối."
+        },
+        {
+          "tag": "v1.4.0",
+          "date": "2026-12-27",
+          "note": "Giảm bộ nhớ dùng để vẽ cửa sổ, nhất là khi phóng to hoặc thu xuống khay hệ thống. Tái sử dụng khung hình khi nội dung không đổi. Ở tỉ lệ hiển thị 100% và 200%, ứng dụng có thể chỉ vẽ lại vùng thay đổi."
+        }
+      ]
+    },
+    "YouTubeDownloader": {
+      "tag": "v3.5.3",
+      "bytes": 3001856,
+      "filename": "YouTubeDownloader.exe",
+      "downloads": 55,
+      "releases": [
+        {
+          "tag": "v3.5.3",
+          "date": "2026-12-28",
+          "note": "Tự dọn thư mục cập nhật trống, kể cả khi thư mục có thuộc tính chỉ đọc. Khi cùng ổ đĩa, bản dự phòng nằm trong thư mục dữ liệu để tránh đồng bộ tệp tạm cạnh EXE. Chỉ cho phép một tiến trình cập nhật mỗi lần."
+        },
+        {
+          "tag": "v3.5.2",
+          "date": "2026-12-28",
+          "note": "Xem từng bước từ lúc mở EXE đến khi lưu MP4, MP3 hoặc chọn video trong playlist và Mix. Có hướng dẫn cài tiện ích Chrome và Edge, đổi thư mục lưu, cập nhật, gỡ ứng dụng và xử lý sự cố."
+        },
+        {
+          "tag": "v3.5.1",
+          "date": "2026-12-28",
+          "note": "Sửa lỗi không mở được YouTube Mix khi thiếu mã video. Xem trước tối đa 50 mục và chọn video cần tải. Ứng dụng dùng mã video đã chọn ngay cả khi Mix đổi thứ tự."
+        }
+      ]
+    },
+    "DeskBuddy": {
+      "tag": "v2.8.4",
+      "bytes": 1961830,
+      "filename": "firmware.bin",
+      "downloads": 302,
+      "releases": [
+        {
+          "tag": "v2.8.4",
+          "date": "2026-12-26",
+          "note": "DeskBuddy v2.8.4 đổi màu AOD khi phát nhạc trên ESP32 CYD JC2432W328C có GOFA HUD. Ngày tháng, giờ, dấu hai chấm và nốt nhạc chuyển từ tím nhạt #C7B4EF sang tím hồng #E88CFF."
+        },
+        {
+          "tag": "v2.8.3",
+          "date": "2026-12-26",
+          "note": "DeskBuddy v2.8.3 cập nhật giao diện màn hình chờ AOD cho ESP32 CYD JC2432W328C có GOFA HUD. Ngày tháng tăng từ 16 lên 20 px. Dấu hai chấm và vạch ngăn giữa thời tiết với âm lịch cùng nằm trên trục giữa màn hình."
+        },
+        {
+          "tag": "v2.8.2",
+          "date": "2026-12-26",
+          "note": "DeskBuddy v2.8.2 cập nhật đồng hồ AOD và giảm số lần kiểm tra mạng khi máy rảnh. Bản dành cho ESP32 CYD JC2432W328C có GOFA HUD. Bộ số lớn được vẽ theo dáng Montserrat của Trang chủ."
+        }
+      ]
+    },
+    "Tiem_an_vat_cua_Aley": {
+      "tag": "v1.0.0",
+      "bytes": 6050806,
+      "filename": "Tiem-an-vat-cua-Aley-v1.0.0.zip",
+      "downloads": 5,
+      "releases": [
+        {
+          "tag": "v1.0.0",
+          "date": "2026-12-28",
+          "note": "Bản phát hành đầu tiên của Tiệm ăn vặt của Aley. Cô chủ Aley đứng sau quầy, cầm ly trà chanh và nhìn về phía khách. Bé mèo ngồi cạnh cô. Bản này đi kèm bố cục cho điện thoại và biểu tượng mới của tiệm."
+        }
+      ]
+    }
+  }
+}

@@ -151,6 +151,30 @@ function force(u,b){
  const a=1-Math.exp(-u*45);
  return a*((b?.53:.45)+(.46*Math.exp(-Math.pow((u-.08)*21,2)))+.12*sin(u*(b?24:34))+.13*Math.pow(u,4))
 }
+// Integrate exactly the same polyline used by the chart, in normalized coordinates.
+const probe=q('#probe'),number=new Intl.NumberFormat(vi?'vi-VN':'en-US',{minimumFractionDigits:3,maximumFractionDigits:3});
+const metrics=[0,1].map(b=>{
+ let work=0,peak=0,last=0;
+ return Array.from({length:151},(_,i)=>{
+  const value=force(i/150,b);
+  work+=(last+value)/300;peak=max(peak,value);last=value;
+  return {work,peak,mean:i?work*150/i:0};
+ });
+});
+function compare(i){
+ probe.value=range.value;q('#pct').textContent=range.value+'%';
+ const a=metrics[0][i],b=metrics[1][i];
+ for(const key of ['work','peak','mean']){
+  q('#'+key+0).textContent=number.format(a[key]);
+  q('#'+key+1).textContent=number.format(b[key]);
+ }
+ const winner=a.work>b.work?'A':'B',ratio=Math.round(100*abs(a.work-b.work)/max(.00001,min(a.work,b.work)));
+ q('#reading').textContent=i===0?(vi?'Kéo thanh trượt để bắt đầu nén.':'Move the slider to start compression.'):
+  ratio===0?(vi?'Công nén hai phương án gần bằng nhau.':'Both designs have nearly equal work.'):
+  vi?'Ở hành trình này, công nén của '+winner+' cao hơn khoảng '+ratio+'% so với phương án còn lại.':
+  'At this displacement, '+winner+' requires about '+ratio+'% more work than the other design.';
+}
+probe.oninput=()=>{setPlay(false);setTime(+probe.value/100)};
 const curves=[0,1].map(b=>{
  const pts=Array.from({length:151},(_,i)=>[26+348*i/150,145-121*force(i/150,b)]);
  q('#curve'+b).setAttribute('d','M'+pts.join(' L'));
@@ -161,10 +185,12 @@ function chart(){
  const pts=curves[phase],i=Math.round(t*150);
  if(chartPhase===phase&&chartPoint===i)return;
  if(chartPhase!==phase){
-  for(let b of [0,1])q('#curve'+b).style.opacity=phase===b?1:.42;
+  for(let b of [0,1])q('#curve'+b).style.opacity=phase===b?1:.8;
   chartPhase=phase;
  }
- chartPoint=i;
+ chartPoint=i;compare(i);
+ q('#area').setAttribute('fill',phase?'#ffbd66':'#21c9de');
+ q('#mark').setAttribute('fill',phase?'#ffbd66':'#55e3ff');
  q('#area').setAttribute('d','M26 145 L'+pts.slice(0,i+1).join(' L')+' V145 Z');
  q('#mark').setAttribute('cx',pts[i][0]);q('#mark').setAttribute('cy',pts[i][1]);
 }

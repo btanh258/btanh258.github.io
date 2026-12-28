@@ -22,6 +22,7 @@ function setupDeskGallery(img,{showCover=false,shortcut=null}={}) {
 // Share arrow keys, swipe gestures and cleanup between the two project galleries.
 function setupImageGallery(img,slides,{initial=0,shortcut=null,cover=null}={}){
  const dialog=img.closest('dialog');
+ const scope=dialog||img.parentElement;
  const vi=document.documentElement.lang==='vi';
  const source=img.src;
  const initialAlt=img.alt;
@@ -101,7 +102,8 @@ function setupImageGallery(img,slides,{initial=0,shortcut=null,cover=null}={}){
   start=null;
  };
  img.onpointercancel=()=>start=null;
- dialog.addEventListener('keydown',keys);
+ scope.addEventListener('keydown',keys);
+ if(!dialog)return;
  dialog.addEventListener('close',()=>{
   dialog.removeEventListener('keydown',keys);
   img.onpointerdown=img.onpointerup=img.onpointercancel=null;
