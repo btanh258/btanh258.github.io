@@ -140,6 +140,7 @@ body:has(dialog[open]){overflow:hidden}
 #content h3{font-size:17px;margin:24px 0 4px}
 #content p{font-size:15px;color:var(--secondary);line-height:1.75;margin:10px 0 18px}
 .meta{margin-top:6px}
+.preview[src*="/go.png"]{border-radius:3.6%}
 .preview{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:10px}
 @media(max-width:1150px){
 nav{font-size:16px}

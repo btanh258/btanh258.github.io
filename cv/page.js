@@ -12,12 +12,26 @@
   try{localStorage.setItem('bta-theme',dark?'dark':'light')}catch{}
  };
  const box=get('dialog');
- document.querySelectorAll('button.gallery').forEach(el=>el.onclick=()=>{
+ document.querySelectorAll('button.gallery').forEach(el=>el.onclick=event=>{
   get('#gallery-name').textContent=el.dataset.title;
-  get('dialog img').src=el.querySelector('img').src;
-  get('dialog img').alt=el.querySelector('img').alt;
+  const img=get('dialog img');
+  const items=Array.from(el.querySelectorAll('img[data-shot]'));
+  if(items.length){
+   const initial=Math.max(0,items.indexOf(event.target));
+   const slides=items.map(item=>({
+    src:new URL(item.dataset.shot,item.src).href,icon:item.src,title:item.alt,
+    alt:(document.documentElement.lang==='vi'?'Giao diện ':'Screenshot of ')+item.alt
+   }));
+   img.src=slides[initial].src;
+   img.alt=slides[initial].alt;
+   setupImageGallery(img,slides,{initial});
+  }else{
+   const cover=el.querySelector('img');
+   img.src=cover.src;
+   img.alt=cover.alt;
+   if(el.dataset.title==='DeskBuddy')setupDeskGallery(img,{showCover:true});
+  }
   box.showModal();
-  if(el.dataset.title==='DeskBuddy')setupDeskGallery(get('dialog img'),{showCover:true});
   box.firstElementChild.scrollTop=0;
  });
  get('#close').onclick=()=>box.close();

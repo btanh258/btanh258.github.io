@@ -1,6 +1,5 @@
 // Enhance the DeskBuddy image in either project dialog, keeping one slide visible.
 function setupDeskGallery(img,{showCover=false,shortcut=null}={}) {
- const dialog=img.closest('dialog');
  const vi=document.documentElement.lang==='vi';
  const slides=[
   ['deskbuddy-2.8.4-weather.svg?v=2','Thời tiết và nhạc','Weather and music'],
@@ -11,6 +10,19 @@ function setupDeskGallery(img,{showCover=false,shortcut=null}={}) {
   ['deskbuddy-r10.png','Vỏ R10 và đế GOFA','R10 enclosure and GOFA dock']
  ];
  const cover=slides.findIndex(([file])=>file==='deskbuddy-r10.png');
+ setupImageGallery(img,slides.map(([file,vn,en],index)=>{
+  const title=vi?vn:en;
+  const alt=index===cover
+   ?(vi?'Bản dựng DeskBuddy R10 với vỏ vàng, ăng-ten đen và đế GOFA':'Render of DeskBuddy R10 with a yellow case, black antenna and GOFA dock')
+   :'DeskBuddy v2.8.4 · '+title+(vi?' · Dữ liệu minh họa':' · Sample data');
+  return {src:new URL(file,img.src).href,title,alt};
+ }),{initial:showCover?cover:0,shortcut,cover});
+}
+
+// Share arrow keys, swipe gestures and cleanup between the two project galleries.
+function setupImageGallery(img,slides,{initial=0,shortcut=null,cover=null}={}){
+ const dialog=img.closest('dialog');
+ const vi=document.documentElement.lang==='vi';
  const source=img.src;
  const initialAlt=img.alt;
  const frame=document.createElement('div');
@@ -21,14 +33,13 @@ function setupDeskGallery(img,{showCover=false,shortcut=null}={}) {
  status.setAttribute('aria-live','polite');
  status.setAttribute('aria-atomic','true');
  let index=0;
+ const choices=[];
  function go(i) {
   index=(i+slides.length)%slides.length;
-  const title=slides[index][vi?1:2];
-  const file=slides[index][0];
-  img.alt=index===cover
-   ?(vi?'Bản dựng DeskBuddy R10 với vỏ vàng, ăng-ten đen và đế GOFA':'Render of DeskBuddy R10 with a yellow case, black antenna and GOFA dock')
-   :'DeskBuddy v2.8.4 · '+title+(vi?' · Dữ liệu minh họa':' · Sample data');
-  img.src=new URL(file,source).href;
+  const {src,title,alt}=slides[index];
+  img.alt=alt;
+  img.src=src;
+  choices.forEach((button,k)=>button.setAttribute('aria-pressed',k===index));
   if(shortcut)shortcut.textContent=index===cover
    ?(vi?'Xem giao diện':'View screens')
    :(vi?'Xem vỏ R10':'View R10 case');
@@ -48,7 +59,30 @@ function setupDeskGallery(img,{showCover=false,shortcut=null}={}) {
  controls.append(arrow(-1,vi?'Ảnh trước':'Previous image'),status,arrow(1,vi?'Ảnh tiếp theo':'Next image'));
  frame.append(img,controls);
  if(shortcut)shortcut.onclick=()=>go(index===cover?0:cover);
- go(showCover?cover:0);
+ if(slides[0].icon){
+  frame.classList.add('app-gallery');
+  const stage=document.createElement('span');
+  stage.className='app-screen';
+  img.replaceWith(stage);
+  stage.append(img);
+  const picker=document.createElement('div');
+  picker.className='app-picker';
+  slides.forEach(({icon,title},i)=>{
+   const button=document.createElement('button');
+   button.type='button';
+   button.setAttribute('aria-label',title);
+   button.title=title;
+   const logo=document.createElement('img');
+   logo.src=icon;
+   logo.alt='';
+   button.append(logo);
+   button.onclick=()=>go(i);
+   choices.push(button);
+   picker.append(button);
+  });
+  frame.prepend(picker);
+ }
+ go(initial);
  function keys(e){
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
    e.preventDefault();

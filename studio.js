@@ -21,7 +21,7 @@ let en=getPref('bta-lang')==='en', dark=getPref('bta-theme')==='dark', active=0,
 const l=pair=>pair[Number(en)], t=k=>l(strings[k]);
 const base='https://github.com/btanh258/';
 const apps=[
-['GoViet','Gõ Việt','go.ico','go.png','v2.1.5',['Gõ tiếng Việt với Telex và VNI.','Type Vietnamese with Telex or VNI.'],['Bộ gõ tiếng Việt gọn nhẹ cho Windows. Hỗ trợ Telex, VNI, gõ tắt và sửa dấu ngay tại con trỏ.','A lightweight Vietnamese keyboard for Windows with Telex, VNI, shortcuts and in-place tone correction.']],
+['GoViet','Gõ Việt','go.ico','go.png?v=2','v2.1.5',['Gõ tiếng Việt với Telex và VNI.','Type Vietnamese with Telex or VNI.'],['Bộ gõ tiếng Việt gọn nhẹ cho Windows. Hỗ trợ Telex, VNI, gõ tắt và sửa dấu ngay tại con trỏ.','A lightweight Vietnamese keyboard for Windows with Telex, VNI, shortcuts and in-place tone correction.']],
 ['ScreenShotTool','ScreenShotTool','shot.ico','shot.png','v1.8.0',['Chụp, chú thích và ghim ảnh màn hình.','Capture, annotate and pin screenshots.'],['Nhấn Alt + X để chụp một vùng hoặc cửa sổ. Thêm ghi chú, làm mờ thông tin và ghim ảnh lên màn hình.','Press Alt + X to capture a region or window. Annotate, blur private details and pin your capture.']],
 ['TaskbarWidget','TaskbarWidget','task.ico','task.png','v1.3.5',['Xem pin Bluetooth và hiệu năng máy.','Check Bluetooth batteries and PC performance.'],['Xem pin thiết bị Bluetooth, mức sử dụng CPU, GPU, RAM và tốc độ mạng ngay trên thanh tác vụ.','Check Bluetooth battery levels, CPU, GPU, RAM and network speeds right on your taskbar.']],
 ['AutoClickTool','AutoClickTool','auto.png','click.png','v1.4.2',['Ghi và phát lại thao tác chuột, bàn phím.','Record and replay mouse and keyboard actions.'],['Ghi lại chuỗi thao tác chuột và bàn phím để tự động hóa những công việc lặp lại trên Windows.','Record and replay mouse clicks and keystrokes for repetitive Windows tasks.']],
@@ -150,7 +150,8 @@ function show(html){
 }
 function info(i){
  const a=apps[i];
- show('<h2 id="modalTitle">'+a.name+'</h2><div class="meta">'+version(a)+' · Windows x64 · EXE</div><p>'+l(introductions[a.repo])+'</p><div class="actions">'+download(a)+link(a.url+'/releases',t('release'))+'</div><img class="preview" src="assets/'+a.shot+'" alt="'+t('preview')+' '+a.name+'">'+detailNotes(a.repo)+link(a.url,t('open')));
+ const alt=a.repo==='GoViet'?l(['Gõ Việt · Thẻ Gõ thử với giao diện Giáng sinh','Gõ Việt · Typing preview with the Christmas theme']):t('preview')+' '+a.name;
+ show('<h2 id="modalTitle">'+a.name+'</h2><div class="meta">'+version(a)+' · Windows x64 · EXE</div><p>'+l(introductions[a.repo])+'</p><div class="actions">'+download(a)+link(a.url+'/releases',t('release'))+'</div><img class="preview" src="assets/'+a.shot+'" alt="'+alt+'">'+detailNotes(a.repo)+link(a.url,t('open')));
 }
 function projectImage(img,name=''){
  const detail=Boolean(name);
