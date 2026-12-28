@@ -118,14 +118,11 @@ input::placeholder{color:var(--secondary)}
 .project-notes dl>div{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:28% 1fr;gap:14px;font-size:14px;line-height:1.65}
 .project-notes dt{font-weight:600}
 .project-notes dd{margin:0;color:var(--secondary)}
-#content:has(.desk-demo:not([hidden])) .project-notes{display:none}
 .ruler-video{display:block;width:100%;aspect-ratio:16/11;background:#eaf1f7;border-radius:12px;margin:16px 0 8px}
 #content .play-game+.preview{width:100%}
 @media(max-width:540px){
  .project-notes dl>div{grid-template-columns:1fr;gap:4px}
- #content .project-notes{order:2}
 }
-.project img[src$="deskbuddy-2.8.4.svg"]{object-position:center}
 .project span{padding:18px 20px 21px}
 .project small{display:block;font-weight:400;letter-spacing:0;margin-top:3px}
 .project svg{margin-right:20px}

@@ -28,8 +28,8 @@ const apps=[
 ['YouTubeDownloader','YouTubeDownloader','yt.png','video.png','v3.5.3',['Tải video và danh sách phát YouTube.','Download YouTube videos and playlists.'],['Lưu video và danh sách phát bạn có quyền tải. Mở ứng dụng ngay từ trình duyệt Chrome hoặc Edge.','Save videos and playlists you have permission to download. Launch the app from Chrome or Edge.']]
 ].map(([repo,name,icon,shot,version,short,long])=>({repo,name,icon,shot,version,short,long,url:base+repo}));
 const projects=[
-['Tiệm ăn vặt của Aley','game.png',['Game nấu ăn · Chơi trên web','Cooking game · Play online'],['Cùng Aley mở quầy ăn vặt trong hẻm. Mỗi vị khách mèo có một món quen và một câu chuyện riêng. Lúc vắng khách, thử vuốt ve bé mèo ngồi bên quầy.','Run a tiny alley snack stall with Aley. Each feline regular has a favorite order and a story. When the queue clears, try petting the cat beside the counter.'],'https://btanh258.github.io/Tiem_an_vat_cua_Aley/','play'],
-['DeskBuddy','deskbuddy-2.8.4.svg',['Màn hình ESP32 · Dùng thử','ESP32 display · Try demo'],['Mình làm DeskBuddy để theo dõi máy in 3D ngay trên bàn làm việc. Cùng màn hình cảm ứng đó, bạn có thể bật đèn, xem thời tiết và hẹn giờ cho một phiên tập trung.','I built DeskBuddy to monitor a 3D printer from my desk. The same touchscreen lets you switch on a light, check the weather and set a timer for a focus session.'],base+'DeskBuddy','open'],
+['Tiệm ăn vặt của Aley','game.png',['Game nấu ăn · Giao diện v4','Cooking game · v4 interface'],['Bảo vừa đạp xe đến tiệm và gọi một ly trà chanh cỡ M. Cùng cô chủ Aley pha ly đầu tiên, chiên xiên cho những vị khách mèo tiếp theo và tranh thủ vuốt ve bé mèo bên quầy.','Bảo has just cycled over for a medium lemon tea. Help Aley mix the first drink, fry skewers for the next feline customers and pet the shop cat between orders.'],'https://btanh258.github.io/Tiem_an_vat_cua_Aley/?v=4','play'],
+['DeskBuddy','deskbuddy-2.8.4-weather.svg',['Màn hình ESP32 · 5 ảnh','ESP32 display · 5 images'],['Mình làm DeskBuddy để theo dõi máy in 3D ngay trên bàn làm việc. Cùng màn hình cảm ứng đó, bạn có thể bật đèn, xem thời tiết và hẹn giờ cho một phiên tập trung.','I built DeskBuddy to monitor a 3D printer from my desk. The same touchscreen lets you switch on a light, check the weather and set a timer for a focus session.'],base+'DeskBuddy','open'],
 ['Mini Ruler','mini-ruler.png',['Thước cuộn 1 m · In 3D','1 m tape measure · 3D print'],['Mình thiết kế vỏ thước bỏ túi với nắp tháo rời để có thể thay phần thân mà vẫn dùng lại nắp cũ. Video mô phỏng cho thấy cách hai phần khớp với nhau.','I designed a pocket tape measure with a removable lid so the body can be replaced independently. The rotating view shows how the two parts fit together.']]
 ];
 // Details stay out of the compact cards and the featured carousel.
@@ -67,12 +67,14 @@ const notes={
   ['Tra cứu ngay trong ứng dụng','Search the built-in guide','Nhấn F1 rồi Ctrl + F để tìm hướng dẫn có ảnh, kể cả khi đang tải. Bạn có thể tra cứu khi ngoại tuyến.','Press F1, then Ctrl + F to search the illustrated guide while a download is running. The guide is also available offline.']
  ],
  'game.png':[
-  ['Ca đầu tiên','Your first shift','Đọc phiếu gọi món, chọn đúng cỡ ly rồi pha trà chanh hoặc thả xiên vào chảo. Khi kim vào vùng vàng, gắp xiên lên để có cơ hội nhận thêm tiền boa nếu giao đúng đơn.','Read the ticket, pick the right cup size and mix lemonade or fry skewers. Lift a skewer when the needle reaches the yellow zone for a tip on a correct order.'],
+  ['Ca đầu tiên','Your first shift','Trên điện thoại, chạm lời gọi món của khách để xem phiếu. Chọn ly vừa, cốt trà chanh và đá viên ở Bàn chuẩn bị. Bấm Rót trà rồi chọn Phục vụ khi khay đã đủ món.','On mobile, tap the customer’s speech bubble to see the ticket. Pick the medium cup, lemon tea concentrate and ice at the prep station. Pour the drink, then serve the complete tray.'],
+  ['Canh lúc gắp xiên','Timing the skewers','Bạn có thể gắp xiên bất cứ lúc nào. Gắp khi kim vào vùng vàng và giao đúng đơn để nhận thêm tiền boa.','Lift the skewer whenever you like. For a tip, lift it in the yellow zone and serve the correct order.'],
   ['Sau giờ cao điểm','Between rushes','Ghé Kho hàng để bổ sung nguyên liệu và xem mục tiêu trong Nhật ký tiệm. Qua từng ca, bạn sẽ mở thêm trà tắc, bò viên, tôm viên và cá nhỏ chiên giòn.','Restock ingredients and check the shop journal for goals. Later shifts unlock kumquat tea, beef balls, shrimp balls and crispy little fish.'],
   ['Chơi tiếp vào lần sau','Pick up where you left off','Dùng cảm ứng trên điện thoại hoặc chuột và bàn phím trên máy tính. Tiệm tự lưu nếu trình duyệt cho phép lưu dữ liệu. Mở lại cùng địa chỉ trên cùng trình duyệt để chơi tiếp.','Play by touch on a phone or with a mouse and keyboard on desktop. Progress saves locally when browser storage is available. Return to the same address in the same browser to continue.']
  ],
- 'deskbuddy-2.8.4.svg':[
-  ['Tại bàn làm việc','At your desk','Vuốt giữa năm màn hình để xem chất lượng không khí, bật đèn hoặc bắt đầu một phiên tập trung. Trên thiết bị thật, bạn có thể đặt nhắc nghỉ mắt và ghi số cốc nước đã uống.','Swipe between five screens to check air quality, turn on a light or start a focus session. The physical device also supports break reminders and water tracking.'],
+ 'deskbuddy-2.8.4-weather.svg':[
+  ['Tại bàn làm việc','At your desk','Vuốt giữa năm màn hình để xem chất lượng không khí, bật đèn hoặc bắt đầu một phiên tập trung. Bạn cũng có thể đặt lời nhắc nghỉ mắt và ghi số cốc nước đã uống.','Swipe between five screens to check air quality, turn on a light or start a focus session. You can also set eye break reminders and track how much water you drink.'],
+  ['Điều khiển nhạc','Music controls','Khi Nest Mini phát nhạc qua Google Cast trên cùng mạng Wi-Fi, tên bài hiện phía trên đồng hồ. Chạm vào tên bài để phát, tạm dừng, chỉnh âm lượng hoặc chuyển bài nếu ứng dụng hỗ trợ.','When a Nest Mini on the same Wi-Fi network plays music via Google Cast, the track title appears above the clock. Tap it to play, pause, adjust the volume or skip tracks in supported apps.'],
   ['Theo dõi bản in','Monitor a print','DeskBuddy kết nối với Klipper qua Moonraker để hiển thị lớp đang in, nhiệt độ và thời gian còn lại. Bạn có thể tạm dừng hoặc tiếp tục ngay trên màn hình cảm ứng.','DeskBuddy connects to Klipper through Moonraker to show layer number, temperatures and time remaining. Pause or resume a print from the touchscreen.'],
   ['Phần cứng và giao diện','Hardware and interface','Firmware dùng LVGL trên ESP32 CYD JC2432W328C với màn hình 320 × 240. Khi chuyển sang GOFA, thiết bị nhận chỉ dẫn đường từ điện thoại qua Bluetooth LE.','The firmware uses LVGL on an ESP32 CYD JC2432W328C with a 320 × 240 display. GOFA mode receives navigation cues from a phone over Bluetooth LE.']
  ],
@@ -83,7 +85,7 @@ const notes={
  ]
 };
 function detailNotes(key){
- const title=key==='game.png'?['Cách chơi','How to play']:key==='mini-ruler.png'?['Thiết kế và lắp ráp','Design and assembly']:key.startsWith('deskbuddy-')?['Trên thiết bị thật','On the device']:['Hướng dẫn nhanh','Quick start'];
+ const title=key==='game.png'?['Cách chơi','How to play']:key==='mini-ruler.png'?['Thiết kế và lắp ráp','Design and assembly']:key.startsWith('deskbuddy-')?['Tính năng DeskBuddy','DeskBuddy features']:['Hướng dẫn nhanh','Quick start'];
  return '<div class="project-notes"><h3>'+l(title)+'</h3><dl>'+notes[key].map(([vn,us,vi,eng])=>'<div><dt>'+l([vn,us])+'</dt><dd>'+l([vi,eng])+'</dd></div>').join('')+'</dl></div>';
 }
 
@@ -152,9 +154,13 @@ function info(i){
 function projectImage(img,name=''){
  const detail=Boolean(name);
  const attrs=detail?'class="preview"':'loading="lazy"';
- if(img==='deskbuddy-2.8.4.svg'&&detail){
-  const alt=l(['DeskBuddy v2.8.4 · Màn hình chờ khi phát nhạc, dữ liệu minh họa','DeskBuddy v2.8.4 · Music standby display with sample data']);
-  return '<img class="preview" src="assets/'+img+'" alt="'+alt+'">';
+ if(img==='game.png'){
+  const alt=detail?l(['Aley cầm ly trà chanh bên cạnh Bảo và bé mèo ở quầy, giao diện v4','Aley holding a lemon tea beside Bảo and the shop cat at the counter, interface v4']):'';
+  return '<img '+attrs+' src="assets/'+img+'?v=4" alt="'+alt+'">';
+ }
+ if(img==='deskbuddy-2.8.4-weather.svg'){
+  const alt=detail?l(['DeskBuddy v2.8.4 · Thời tiết, AQI và tên bài hát trên Nest Mini, dữ liệu minh họa','DeskBuddy v2.8.4 · Weather, AQI and the current Nest Mini track with sample data']):'';
+  return '<img '+attrs+' src="assets/'+img+'?v=2" alt="'+alt+'">';
  }
  if(img!=='mini-ruler.png')return '<img '+attrs+' src="assets/'+img+'" alt="'+name+'">';
  const image=(file,alt)=>'<img '+(detail?'':'loading="lazy"')+' src="assets/'+file+'" alt="'+(detail?alt:'')+'">';
@@ -163,13 +169,13 @@ function projectImage(img,name=''){
  if(!detail)return panel;
  return '<video class="ruler-video" controls muted playsinline preload="none" src="cv/mini-ruler.mp4" poster="cv/mini-ruler-view.png" aria-label="'+l(['Nắp và thân Mini Ruler xoay và tách rời','Mini Ruler case and lid rotating and separating'])+'"></video>'+panel;
 }
-function project(i,demo=false){
+function project(i){
  const [name,img,sub,desc,url,cta]=projects[i];
  const desk=name==='DeskBuddy';
  const meta=desk?'ESP32 · LVGL · v2.8.4':l(sub);
  const action=cta==='play'?'<div class="actions play-game"><a class="download" target="_blank" rel="noopener noreferrer" href="'+url+'">'+t(cta)+svg('ext',16)+'</a></div>':url?link(url,t(cta)):'';
  show('<h2 id="modalTitle">'+name+'</h2><div class="meta">'+meta+'</div><p>'+l(desc)+'</p>'+action+projectImage(img,name)+detailNotes(img));
- if(desk)setupDeskGallery($('#content .preview'),demo);
+ if(desk)setupDeskGallery($('#content .preview'));
  const video=$('.ruler-video');
  if(video)$('dialog').addEventListener('close',()=>video.pause(),{once:true});
 }
@@ -199,14 +205,14 @@ document.addEventListener('click',e=>{
  if(p!==undefined)project(+p);
 });
 render();
-function openDeskDemo(){
+function openDeskGallery(){
  if(location.hash==='#deskbuddy'&&!$('dialog').open){
-  project(projects.findIndex(([name])=>name==='DeskBuddy'),true);
+  project(projects.findIndex(([name])=>name==='DeskBuddy'));
   $('dialog').addEventListener('close',()=>{history.replaceState(null,'','#projects');$('#projects').scrollIntoView({behavior:'instant'})},{once:true});
  }
 }
-window.addEventListener('hashchange',openDeskDemo);
-openDeskDemo();
+window.addEventListener('hashchange',openDeskGallery);
+openDeskGallery();
 async function latest(a){
  const key='release-'+a.repo;
  try{

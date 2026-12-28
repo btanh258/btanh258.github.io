@@ -1,10 +1,10 @@
 // Enhance the DeskBuddy image in either project dialog, keeping one slide visible.
-function setupDeskGallery(img, startDemo=false) {
+function setupDeskGallery(img) {
  const dialog=img.closest('dialog');
  const vi=document.documentElement.lang==='vi';
  const slides=[
-  ['','Phát nhạc','Music'],
-  ['-weather','Thời tiết và AQI','Weather and AQI'],
+  ['-weather','Thời tiết và nhạc','Weather and music'],
+  ['','Màn hình chờ khi phát nhạc','Music standby screen'],
   ['-print','Tiến độ in 3D','3D print progress'],
   ['-focus','Phiên làm việc','Focus session'],
   ['-gofa','Dẫn đường GOFA','GOFA navigation']
@@ -12,30 +12,7 @@ function setupDeskGallery(img, startDemo=false) {
  const source=img.src;
  const frame=document.createElement('div');
  frame.className='desk-gallery';
- const viewer=document.createElement('div');
- viewer.className='desk-viewer';
- img.replaceWith(viewer);
- const modes=document.createElement('div');
- modes.className='desk-modes';
- const photos=document.createElement('button');
- photos.textContent=slides.length+(vi?' ảnh':' images');
- const tryIt=document.createElement('button');
- tryIt.textContent=vi?'Dùng thử DeskBuddy':'Try DeskBuddy';
- modes.append(photos,tryIt);
- const demo=document.createElement('div');
- demo.className='desk-demo';
- viewer.append(modes,frame,demo);
- let device;
- function switchMode(active){
-  photos.setAttribute('aria-pressed',!active);
-  tryIt.setAttribute('aria-pressed',active);
-  frame.hidden=active;
-  demo.hidden=!active;
-  if(active&&!device)device=createDeskDemo(demo,vi);
-  device?.setVisible(active);
- }
- photos.onclick=()=>switchMode(false);
- tryIt.onclick=()=>switchMode(true);
+ img.replaceWith(frame);
  const controls=document.createElement('div');
  const status=document.createElement('div');
  status.setAttribute('aria-live','polite');
@@ -45,7 +22,7 @@ function setupDeskGallery(img, startDemo=false) {
   index=(i+slides.length)%slides.length;
   const title=slides[index][vi?1:2];
   img.alt='DeskBuddy v2.8.4 · '+title+(vi?' · Dữ liệu minh họa':' · Sample data');
-  img.src=source.replace(/\.svg$/,slides[index][0]+'.svg');
+  img.src=source.replace(/-weather\.svg(?=\?|$)/,slides[index][0]+'.svg');
   status.textContent=title;
   const count=document.createElement('small');
   count.textContent=(index+1)+' / '+slides.length;
@@ -62,9 +39,7 @@ function setupDeskGallery(img, startDemo=false) {
  controls.append(arrow(-1,vi?'Ảnh trước':'Previous image'),status,arrow(1,vi?'Ảnh tiếp theo':'Next image'));
  frame.append(img,controls);
  go(0);
- switchMode(startDemo);
  function keys(e){
-  if(frame.hidden)return;
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
    e.preventDefault();
    go(index+(e.key==='ArrowLeft'?-1:1));
@@ -88,7 +63,6 @@ function setupDeskGallery(img, startDemo=false) {
   img.onpointerdown=img.onpointerup=img.onpointercancel=null;
   img.draggable=true;
   img.src=source;
-  device?.setVisible(false);
-  viewer.replaceWith(img);
+  frame.replaceWith(img);
  },{once:true});
 }
