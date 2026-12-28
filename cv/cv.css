@@ -19,8 +19,8 @@ a:hover,button:hover,summary:hover{color:var(--blue)}
 header .row{min-height:76px}
 .brand{font-size:20px;font-weight:800;letter-spacing:-.04em}
 nav{gap:clamp(18px,2.45vw,42px)}
-nav a,.toptools{font-size:14px;font-weight:500}
-nav a{padding:10px 0}
+.toptools{font-size:14px;font-weight:500}
+nav a{font-size:18px;font-weight:600;min-height:48px;padding:9px 0;white-space:nowrap}
 .toptools{gap:16px}
 .lang{gap:12px;font-size:13px}
 .lang a{color:var(--muted);padding:7px 0;gap:5px}.lang img{border-radius:2px;box-shadow:0 0 0 1px #91abc333}
@@ -136,7 +136,7 @@ dialog img{max-width:100%;display:block}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:1050px){
 .wrap{width:92%}.actions{gap:15px}.bio .button small{display:none}
-nav{gap:16px}nav a{font-size:13px}.bio h2{max-width:338px}
+nav{gap:16px}nav a{font-size:16px}.bio h2{max-width:338px}
 .stage{grid-template-columns:45% 55%}.bio h1{font-size:4.95vw}
 .transport{width:94%;gap:9px;font-size:12px}.hint{font-size:11px}
 .split{grid-template-columns:29% 66%;gap:5%}.projects{gap:18px}
@@ -144,7 +144,7 @@ nav{gap:16px}nav a{font-size:13px}.bio h2{max-width:338px}
 @media(max-width:850px){
 header .row{flex-wrap:wrap;padding-top:14px}
 nav{order:3;width:100%;justify-content:space-between;gap:5px}
-nav a{font-size:13px;padding:12px 0}
+nav a{font-size:17px}
 .stage{display:block;padding-top:0}
 .bio{padding:38px 0 0;text-align:center}.bio h1{font-size:clamp(36px,8.35vw,57px)}
 .bio h2{max-width:100%;margin:10px auto 14px}.bio p{margin:auto;max-width:535px}
@@ -162,7 +162,7 @@ canvas{height:clamp(216px,51vw,308px)}.orbit{right:0}.orbit button{width:31px;he
 }
 @media(max-width:610px){
 .wrap{width:90%}.brand{font-size:18px}.toptools{gap:12px}
-nav a{font-size:12px}.actions,.lab summary{font-size:13px}.lab summary{min-height:56px}
+nav a{font-size:clamp(12px,3.85vw,16px)}.actions,.lab summary{font-size:13px}.lab summary{min-height:56px}
 .bio h2{font-size:15px}.bio p{font-size:15px;line-height:1.64}
 .bio .button{min-height:44px;padding:0 13px}
 .orbit{right:-12px;gap:4px}.orbit button{width:29px;height:29px}
@@ -177,7 +177,7 @@ footer .row{flex-direction:column;text-align:center;gap:32px}
 .timeline article:after{left:-23px}.timeline article:not(:last-child):before{left:-18px}
 }
 @media(max-width:420px){
-nav a{font-size:clamp(9px,2.8vw,11.5px)}.lang{gap:9px}.lang img{width:18px;height:12px}.brand{font-size:16px;gap:6px}.toptools{gap:8px}#theme{width:32px}.bio .actions{gap:12px;font-size:12px}
+header .wrap{width:94%}.lang{gap:9px}.lang img{width:18px;height:12px}.brand{font-size:16px;gap:6px}.toptools{gap:8px}#theme{width:32px}.bio .actions{gap:12px;font-size:12px}
 .bio h2 span{display:block;height:0;overflow:hidden}.bio h2{line-height:1.4}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
