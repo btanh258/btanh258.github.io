@@ -9,7 +9,6 @@ list:'<path d="M4 5h.5m4.5 0h11M4 12h.5m4.5 0h11M4 19h.5m4.5 0h11"/>',
 search:'<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/>',
 close:'<path d="m5 5 14 14M5 19 19 5"/>',up:'<path d="M12 20V4m-7 7 7-7 7 7"/>',
 ext:'<path d="M5 19 19 5M6 5h13v13"/>',
-globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/>',
 github:'<path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.57.1.78-.24.78-.55v-2.1c-3.16.68-3.83-1.34-3.83-1.34-.51-1.32-1.26-1.67-1.26-1.67-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.39-1.23.72-1.51-2.52-.29-5.17-1.27-5.17-5.61 0-1.24.44-2.25 1.17-3.04-.12-.29-.51-1.44.11-3 0 0 .95-.3 3.12 1.16a11 11 0 0 1 5.68 0c2.17-1.46 3.12-1.16 3.12-1.16.62 1.56.23 2.71.11 3a4.36 4.36 0 0 1 1.17 3.04c0 4.35-2.66 5.31-5.2 5.59.41.36.78 1.04.78 2.1v3.12c0 .31.21.66.79.55A11.3 11.3 0 0 0 12 .9Z"/>'
 };
 const svg=(name,w=20)=>'<svg aria-hidden="true" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">'+icons[name]+'</svg>';
@@ -68,7 +67,11 @@ function render(){
  document.querySelector('meta[name=description]').content=l(['Tiện ích Windows, game, DeskBuddy và thiết kế in 3D của Bạch Tuấn Anh.','Windows utilities, a game, DeskBuddy and 3D prints by Bạch Tuấn Anh.']);
  document.querySelector(".hero").setAttribute('aria-roledescription',en?'carousel':'trình chiếu');
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
- $('#lang').innerHTML=svg('globe',17)+(en?'EN':'VI');
+ const code=en?'en':'vi';
+ $('#lang').innerHTML='<img src="assets/'+code+'.svg" alt="" width="21" height="14">'+code.toUpperCase();
+ $('#lang').title=en?'Tiếng Việt':'English';
+ $('#portfolio').textContent=en?'Engineering CV':'Hồ sơ năng lực';
+ $('#portfolio').href='cv/'+code+'/'+(location.protocol==='file:'?'index.html':'');
  $('#lang').setAttribute('aria-label',en?'Tiếng Việt':'English');
  theme();
  $('#github').innerHTML=svg('github',21)+'<span>GitHub</span>'+svg('ext',14);
