@@ -13,6 +13,6 @@ dialog:has(.desk-gallery) .row{z-index:1}
 .desk-gallery button:hover{filter:brightness(.94)}
 @media(max-width:500px){.desk-gallery [aria-live]{flex-direction:column;font-size:14px}.desk-gallery small{font-size:12px}}
 /* Keep the antenna and dock visible in wide cards and the full gallery. */
-.project img[src$="deskbuddy-r10.png"],.gallery img[src$="deskbuddy-r10.png"],.desk-gallery img[src$="deskbuddy-r10.png"]{
+.project img[src$="deskbuddy-r10.webp"],.gallery img[src$="deskbuddy-r10.webp"],.desk-gallery img[src$="deskbuddy-r10.png"]{
  object-fit:contain;object-position:center;object-view-box:inset(15% 0 0);background:#fcfaf4
 }

@@ -26,6 +26,11 @@ const rect=(h,w,r,n,m)=>{
  }
  return pts;
 };
+// Reuse geometry and graph samples instead of rebuilding them on every frame.
+const lowPower=navigator.hardwareConcurrency<=4||navigator.deviceMemory<=4||navigator.connection?.saveData;
+const plate=rect(1.24,1.09,.19,8,5);
+const shape=rect(.78,.68,.135,12,3).map(([y,z])=>[y,z,pow(abs(y)/.78,3),pow(abs(z)/.68,3)]);
+const heatFactors=shape.map((_,i)=>.105*cos(i*PI/7.5));
 function draw(){
  const W=canvas.width,H=canvas.height,scale=min(W/7.68,H/4.32)*zoom,ca=cos(yaw),sa=sin(yaw),ce=cos(tilt),se=sin(tilt);
  const end=3.05,shorten=1.78*t,center=shorten*.44;
@@ -48,7 +53,7 @@ function draw(){
  }
  const steel=[138,188,235],line='rgba(6,29,78,.68)',gridLine=grid?line:null;
  // Mounting plate with four counterbored bosses.
- const plate=rect(1.24,1.09,.19,8,5),ring=(x,r)=>plate.map(([y,z])=>[x,r*y,r*z]);
+ const ring=(x,r)=>plate.map(([y,z])=>[x,r*y,r*z]);
  band(ring(end,.99),ring(end+.05,1),steel,null);
  band(ring(end+.05,1),ring(end+.17,1),[77,121,187],null);
  for(const dir of [-1,1]){
@@ -68,7 +73,7 @@ function draw(){
    face(bolt(.14,.057,6),[30,53,99],null,.05)
   }
  }
- const shape=rect(.78,.68,.135,12,3),segs=84,k=phase?3:4;
+ const segs=lowPower&&(playing||drag)?56:84,k=phase?3:4;
  function profile(i){
   const u=i/segs,angle=2*PI*k*u/.72,crush=limit((t*.68-u+.12)/.2,0,1);
   const gate=crush*crush*(3-2*crush)*min(1,u*24)*min(t*8,1);
@@ -78,24 +83,27 @@ function draw(){
  }
  function section(i,ratio){
   const {x,fold,gate,angle}=profile(i);
-  return shape.map(([y,z])=>{
-   const s=pow(abs(y)/.78,3),v=pow(abs(z)/.68,3);
-   return [x+gate*.07*cos(angle)*(s-v),y*ratio*(1+.38*fold*(1-.86*v)+.035*gate),z*ratio*(1-.44*fold*(1-.88*s)+.035*gate)]
+  const shift=gate*.07*cos(angle);
+  return shape.map(([y,z,s,v])=>{
+   return [x+shift*(s-v),y*ratio*(1+.38*fold*(1-.86*v)+.035*gate),z*ratio*(1-.44*fold*(1-.88*s)+.035*gate)]
   })
  }
+ const first=section(0,1);
+ let next=first;
  for(let i=0;i<segs;i++){
-  const a=section(i,1),b=section(i+1,1),mid=profile(i+.5);
+  const a=next,b=section(i+1,1),mid=profile(i+.5);
+  next=b;
   for(let j=0;j<shape.length;j++){
    const z=(j+1)%shape.length;
-   const pts=[a[j],a[z],b[z],b[j]],normalVec=normal(...pts.slice(0,2),pts[3]);
+   const pts=[a[j],a[z],b[z],b[j]],normalVec=normal(pts[0],pts[1],pts[3]);
    // Both sides are visible through the open impact end.
    const visible=normalVec[2]*se-(normalVec[0]*sa+normalVec[1]*ca)*ce;
-   const heat=mid.hot+.105*mid.gate*cos(j*PI/7.5);
+   const heat=mid.hot+mid.gate*heatFactors[j];
    const col=visible>0?ramp(heat):ramp(heat).map(c=>c*.32);
    face(pts,col,gridLine)
   }
  }
- band(section(0,1),section(0,.93),[151,224,255],line,.018);
+ band(first,section(0,.93),[151,224,255],line,.018);
  band(section(0,.93),section(1,.93),[36,91,143],null,.01);
  faces.sort((a,b)=>a[0]-b[0]);
  ctx.lineJoin='round';ctx.lineWidth=Math.max(.72,scale*.0068);
@@ -110,7 +118,7 @@ function requestDraw(){
  if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;draw()})}
 }
 function resize(){
- const d=min(2,devicePixelRatio||1);
+ const d=min(lowPower?1.5:2,devicePixelRatio||1);
  canvas.width=Math.round(canvas.clientWidth*d);canvas.height=Math.round(canvas.clientHeight*d);requestDraw()
 }
 new ResizeObserver(resize).observe(canvas);
@@ -120,7 +128,7 @@ canvas.onpointermove=e=>{
  if(!drag)return;
  yaw=drag[2]+(e.clientX-drag[0])*.009;tilt=limit(drag[3]+(e.clientY-drag[1])*.008,-1.25,1.25);requestDraw()
 };
-canvas.onlostpointercapture=()=>drag=null;
+canvas.onlostpointercapture=()=>{drag=null;if(lowPower)requestDraw()};
 canvas.onkeydown=e=>{
  if(!e.key.startsWith('Arrow'))return;
  e.preventDefault();yaw+=e.key==='ArrowLeft'?-.12:e.key==='ArrowRight'?.12:0;
@@ -133,7 +141,7 @@ q('#mesh').onclick=e=>{grid=!grid;e.currentTarget.setAttribute('aria-pressed',gr
 function setPlay(state){
  playing=state;play.dataset.run=String(state);
  play.setAttribute('aria-label',state?(vi?'Tạm dừng':'Pause'):(vi?'Phát minh họa':'Play illustration'));
- if(!state)cancelAnimationFrame(frame)
+ if(!state){cancelAnimationFrame(frame);if(lowPower)requestDraw()}
 }
 function setTime(u){
  t=u;range.value=Math.round(t*100);q('#time').textContent=range.value+'%';
@@ -143,17 +151,22 @@ function force(u,b){
  const a=1-Math.exp(-u*45);
  return a*((b?.53:.45)+(.46*Math.exp(-Math.pow((u-.08)*21,2)))+.12*sin(u*(b?24:34))+.13*Math.pow(u,4))
 }
+const curves=[0,1].map(b=>{
+ const pts=Array.from({length:151},(_,i)=>[26+348*i/150,145-121*force(i/150,b)]);
+ q('#curve'+b).setAttribute('d','M'+pts.join(' L'));
+ return pts;
+});
+let chartPhase=-1,chartPoint=-1;
 function chart(){
- for(let b of [0,1]){
-  const pts=Array.from({length:151},(_,i)=>[26+348*i/150,145-121*force(i/150,b)]);
-  q('#curve'+b).setAttribute('d','M'+pts.join(' L'));
-  q('#curve'+b).style.opacity=phase===b?1:.42;
-  if(b===phase){
-   const i=Math.round(t*150);
-   q('#area').setAttribute('d','M26 145 L'+pts.slice(0,i+1).join(' L')+' V145 Z');
-   q('#mark').setAttribute('cx',pts[i][0]);q('#mark').setAttribute('cy',pts[i][1])
-  }
+ const pts=curves[phase],i=Math.round(t*150);
+ if(chartPhase===phase&&chartPoint===i)return;
+ if(chartPhase!==phase){
+  for(let b of [0,1])q('#curve'+b).style.opacity=phase===b?1:.42;
+  chartPhase=phase;
  }
+ chartPoint=i;
+ q('#area').setAttribute('d','M26 145 L'+pts.slice(0,i+1).join(' L')+' V145 Z');
+ q('#mark').setAttribute('cx',pts[i][0]);q('#mark').setAttribute('cy',pts[i][1]);
 }
 q('#case').onchange=e=>{phase=Number(e.target.value);setTime(t)};
 range.oninput=()=>{setPlay(false);setTime(+range.value/100)};

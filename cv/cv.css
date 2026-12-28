@@ -1,8 +1,8 @@
-@font-face{font-family:Be;src:url(../assets/be-400.ttf);font-weight:400;font-display:swap}
-@font-face{font-family:Be;src:url(../assets/be-500.ttf);font-weight:500;font-display:swap}
-@font-face{font-family:Be;src:url(../assets/be-600.ttf);font-weight:600;font-display:swap}
-@font-face{font-family:Be;src:url(../assets/be-700.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:Be;src:url(../assets/be-800.ttf);font-weight:800;font-display:swap}
+@font-face{font-family:Be;src:url(../assets/be-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Be;src:url(../assets/be-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Be;src:url(../assets/be-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Be;src:url(../assets/be-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Be;src:url(../assets/be-800.woff2) format('woff2');font-weight:800;font-display:swap}
 :root{--paper:#fff;--ink:#10233d;--muted:#51657c;--rule:#d9e3ee;--soft:#f1f6fa;--blue:#075bb2;--navy:#071b33;--ice:#83dbff;color:var(--ink);background:var(--paper);font:16px/1.65 Be,sans-serif;scroll-behavior:smooth;scrollbar-color:#88a8bd var(--paper);font-variant-numeric:tabular-nums}
 :root[data-theme=dark]{color-scheme:dark;--paper:#091625;--soft:#10243a;--ink:#edf6ff;--muted:#aec1d8;--rule:#283d54;--blue:#83dbff}
 *{box-sizing:border-box}

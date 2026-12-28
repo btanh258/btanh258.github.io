@@ -21,9 +21,9 @@ let en=getPref('bta-lang')==='en', dark=getPref('bta-theme')==='dark', active=0,
 const l=pair=>pair[Number(en)], t=k=>l(strings[k]);
 const base='https://github.com/btanh258/';
 const apps=[
-['GoViet','Gõ Việt','go.ico','go.png?v=2','v2.1.5',['Gõ tiếng Việt với Telex và VNI.','Type Vietnamese with Telex or VNI.'],['Bộ gõ tiếng Việt gọn nhẹ cho Windows. Hỗ trợ Telex, VNI, gõ tắt và sửa dấu ngay tại con trỏ.','A lightweight Vietnamese keyboard for Windows with Telex, VNI, shortcuts and in-place tone correction.']],
-['ScreenShotTool','ScreenShotTool','shot.ico','shot.png','v1.8.0',['Chụp, chú thích và ghim ảnh màn hình.','Capture, annotate and pin screenshots.'],['Nhấn Alt + X để chụp một vùng hoặc cửa sổ. Thêm ghi chú, làm mờ thông tin và ghim ảnh lên màn hình.','Press Alt + X to capture a region or window. Annotate, blur private details and pin your capture.']],
-['TaskbarWidget','TaskbarWidget','task.ico','task.png','v1.3.5',['Xem pin Bluetooth và hiệu năng máy.','Check Bluetooth batteries and PC performance.'],['Xem pin thiết bị Bluetooth, mức sử dụng CPU, GPU, RAM và tốc độ mạng ngay trên thanh tác vụ.','Check Bluetooth battery levels, CPU, GPU, RAM and network speeds right on your taskbar.']],
+['GoViet','Gõ Việt','go-icon.png','go.png?v=2','v2.1.5',['Gõ tiếng Việt với Telex và VNI.','Type Vietnamese with Telex or VNI.'],['Bộ gõ tiếng Việt gọn nhẹ cho Windows. Hỗ trợ Telex, VNI, gõ tắt và sửa dấu ngay tại con trỏ.','A lightweight Vietnamese keyboard for Windows with Telex, VNI, shortcuts and in-place tone correction.']],
+['ScreenShotTool','ScreenShotTool','shot-icon.png','shot.png','v1.8.0',['Chụp, chú thích và ghim ảnh màn hình.','Capture, annotate and pin screenshots.'],['Nhấn Alt + X để chụp một vùng hoặc cửa sổ. Thêm ghi chú, làm mờ thông tin và ghim ảnh lên màn hình.','Press Alt + X to capture a region or window. Annotate, blur private details and pin your capture.']],
+['TaskbarWidget','TaskbarWidget','task-icon.png','task.png','v1.3.5',['Xem pin Bluetooth và hiệu năng máy.','Check Bluetooth batteries and PC performance.'],['Xem pin thiết bị Bluetooth, mức sử dụng CPU, GPU, RAM và tốc độ mạng ngay trên thanh tác vụ.','Check Bluetooth battery levels, CPU, GPU, RAM and network speeds right on your taskbar.']],
 ['AutoClickTool','AutoClickTool','auto.png','click.png','v1.4.2',['Ghi và phát lại thao tác chuột, bàn phím.','Record and replay mouse and keyboard actions.'],['Ghi lại chuỗi thao tác chuột và bàn phím để tự động hóa những công việc lặp lại trên Windows.','Record and replay mouse clicks and keystrokes for repetitive Windows tasks.']],
 ['YouTubeDownloader','YouTubeDownloader','yt.png','video.png','v3.5.3',['Tải video và danh sách phát YouTube.','Download YouTube videos and playlists.'],['Lưu video và danh sách phát bạn có quyền tải. Mở ứng dụng ngay từ trình duyệt Chrome hoặc Edge.','Save videos and playlists you have permission to download. Launch the app from Chrome or Edge.']]
 ].map(([repo,name,icon,shot,version,short,long])=>({repo,name,icon,shot,version,short,long,url:base+repo}));
@@ -91,10 +91,15 @@ function detailNotes(key){
 }
 
 const version=a=>'<span class="version" data-repo="'+a.repo+'">'+a.version+'</span>';
-const download=(a,hero=false)=>'<a class="download" aria-label="'+t('download')+' '+a.name+'" href="'+(a.missing?a.url+'/releases/latest':a.url+'/releases/latest/download/'+a.repo+'.exe')+'">'+svg('download',hero?19:16)+t(hero?'win':'download')+'</a>';
+const downloadUrl=a=>a.missing?a.url+'/releases/latest':a.url+'/releases/latest/download/'+a.repo+'.exe';
+const download=(a,hero=false)=>'<a class="download" data-download="'+a.repo+'" aria-label="'+t('download')+' '+a.name+'" href="'+downloadUrl(a)+'">'+svg('download',hero?19:16)+t(hero?'win':'download')+'</a>';
 const link=(url,label)=>'<a class="external" target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+svg('ext',16)+'</a>';
+// Keep the same key depth with fewer intermediate surfaces on small or low-power devices.
+const lightGraphics=matchMedia('(max-width:730px), (prefers-reduced-motion:reduce)').matches||
+ navigator.hardwareConcurrency<=4||navigator.deviceMemory<=4||navigator.connection?.saveData;
+const keyStep=lightGraphics?4:2;
 function keycap(letter,n){
- return '<div class="key k'+n+'"><div class="plastic">'+Array.from({length:29},(_,i)=>'<span style="--z:'+i+'"></span>').join('')+'<strong>'+(n?letter:'<svg viewBox="0 0 100 100"><path d="M19 19 50 82 81 19" fill="none" stroke="white" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>')+'</strong></div></div>';
+ return '<div class="key k'+n+'"><div class="plastic">'+Array.from({length:1+28/keyStep},(_,i)=>'<span style="--z:'+i*keyStep+'"></span>').join('')+'<strong>'+(n?letter:'<svg viewBox="0 0 100 100"><path d="M19 19 50 82 81 19" fill="none" stroke="white" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>')+'</strong></div></div>';
 }
 const keys='<div class="keys">'+['V','ă','Đ','ô','ư'].map(keycap).join('')+'</div>';
 function feature(i){
@@ -155,17 +160,17 @@ function info(i){
 }
 function projectImage(img,name=''){
  const detail=Boolean(name);
- const attrs=detail?'class="preview"':'loading="lazy"';
- if(img==='game.png'){
-  const alt=detail?l(['Aley cầm ly trà chanh bên cạnh Bảo và bé mèo ở quầy, giao diện v4','Aley holding a lemon tea beside Bảo and the shop cat at the counter, interface v4']):'';
-  return '<img '+attrs+' src="assets/'+img+'?v=4" alt="'+alt+'">';
- }
- if(img!=='mini-ruler.png')return '<img '+attrs+' src="assets/'+img+'" alt="'+name+'">';
- const image=(file,alt)=>'<img '+(detail?'':'loading="lazy"')+' src="assets/'+file+'" alt="'+(detail?alt:'')+'">';
+ const image=(file,alt)=>{
+  const src=detail?file+(file==='game.png'?'?v=4':''):file.replace(/\.png$/,'.webp');
+  const attrs=detail?(file.startsWith('mini-ruler')?'':'class="preview"'):'loading="lazy" fetchpriority="low"';
+  return '<img '+attrs+' decoding="async" src="assets/'+src+'" alt="'+(detail?alt:'')+'">';
+ };
+ if(img==='game.png')return image(img,l(['Aley cầm ly trà chanh bên cạnh Bảo và bé mèo ở quầy, giao diện v4','Aley holding a lemon tea beside Bảo and the shop cat at the counter, interface v4']));
+ if(img!=='mini-ruler.png')return image(img,name);
  const views=image(img,name)+image('mini-ruler-lid.png',l(['Mặt trong nắp V3','Inside of the V3 lid']))+image('mini-ruler-boss.png',l(['Trụ vít trên nắp','Screw boss on the lid']));
  const panel='<span class="ruler-views">'+views+'</span>';
  if(!detail)return panel;
- return '<video class="ruler-video" controls muted playsinline preload="none" src="cv/mini-ruler.mp4" poster="cv/mini-ruler-view.png" aria-label="'+l(['Nắp và thân Mini Ruler xoay và tách rời','Mini Ruler case and lid rotating and separating'])+'"></video>'+panel;
+ return '<video class="ruler-video" controls muted playsinline preload="none" src="cv/mini-ruler.mp4" poster="cv/mini-ruler-view.webp" aria-label="'+l(['Nắp và thân Mini Ruler xoay và tách rời','Mini Ruler case and lid rotating and separating'])+'"></video>'+panel;
 }
 function project(i){
  const [name,img,sub,desc,url,cta]=projects[i];
@@ -207,6 +212,19 @@ document.addEventListener('click',e=>{
  if(id!==undefined)info(+id);
  if(p!==undefined)project(+p);
 });
+const releaseTag=/^v?[0-9]+(?:[.][0-9]+){1,3}$/;
+const pending=[];
+for(const app of apps){
+ let cached;
+ try{cached=JSON.parse(getPref('release-'+app.repo))}catch{/* Ignore malformed entries. */}
+ const age=Date.now()-cached?.when;
+ if(age>=0&&age<7*86400000&&releaseTag.test(cached?.tag)&&typeof cached.hasExe==='boolean'){
+  app.version=cached.tag;
+  app.missing=!cached.hasExe;
+  if(age<3600000)continue;
+ }
+ pending.push(app);
+}
 render();
 function openDeskGallery(){
  if(location.hash==='#deskbuddy'&&!$('dialog').open){
@@ -217,26 +235,21 @@ function openDeskGallery(){
 window.addEventListener('hashchange',openDeskGallery);
 openDeskGallery();
 async function latest(a){
- const key='release-'+a.repo;
  try{
-  let cache=JSON.parse(getPref(key)||'null');
-  if(!cache||Date.now()-cache.when>3600000){
-   const res=await fetch('https://api.github.com/repos/btanh258/'+a.repo+'/releases/latest',{signal:AbortSignal.timeout(6000)});
-   if(!res.ok)return;
-   const {tag_name:tag,assets}=await res.json();
-   if(!/^v?[0-9]+(?:[.][0-9]+){1,3}$/.test(tag))return;
-   cache={when:Date.now(),tag,hasExe:assets.some(f=>f.name===a.repo+'.exe')};savePref(key,JSON.stringify(cache));
-  }
-  if(!/^v?[0-9]+(?:[.][0-9]+){1,3}$/.test(cache.tag))return;
-  a.version=cache.tag;
-  document.querySelectorAll('[data-repo="'+a.repo+'"]').forEach(v=>v.textContent=a.version);
-  if(!cache.hasExe){
-   a.missing=true;
-   document.querySelectorAll('a[href^="'+a.url+'/releases/latest/download/"]').forEach(el=>el.href=a.url+'/releases/latest');
-  }
- }catch{/* Keep the bundled release information when offline. */}
+  const res=await fetch('https://api.github.com/repos/btanh258/'+a.repo+'/releases/latest',{signal:AbortSignal.timeout(6000),priority:'low'});
+  if(!res.ok)return;
+  const {tag_name:tag,assets}=await res.json();
+  if(!releaseTag.test(tag)||!Array.isArray(assets))return;
+  const hasExe=assets.some(f=>f.name===a.repo+'.exe');
+  savePref('release-'+a.repo,JSON.stringify({when:Date.now(),tag,hasExe}));
+  a.version=tag;
+  a.missing=!hasExe;
+  document.querySelectorAll('[data-repo="'+a.repo+'"]').forEach(v=>v.textContent=tag);
+  document.querySelectorAll('[data-download="'+a.repo+'"]').forEach(el=>el.href=downloadUrl(a));
+ }catch{/* Keep the last known release when offline. */}
 }
-apps.forEach(latest);
-
-
-
+if(pending.length){
+ const refresh=()=>pending.forEach(latest);
+ if('requestIdleCallback' in window)requestIdleCallback(refresh,{timeout:1800});
+ else setTimeout(refresh,300);
+}
