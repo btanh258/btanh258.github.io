@@ -29,7 +29,7 @@ const apps=[
 ].map(([repo,name,icon,shot,version,short,long])=>({repo,name,icon,shot,version,short,long,url:base+repo}));
 const projects=[
 ['Tiệm ăn vặt của Aley','game.png',['Game nấu ăn · Giao diện v4','Cooking game · v4 interface'],['Bảo vừa đạp xe đến tiệm và gọi một ly trà chanh cỡ M. Cùng cô chủ Aley pha ly đầu tiên, chiên xiên cho những vị khách mèo tiếp theo và tranh thủ vuốt ve bé mèo bên quầy.','Bảo has just cycled over for a medium lemon tea. Help Aley mix the first drink, fry skewers for the next feline customers and pet the shop cat between orders.'],'https://btanh258.github.io/Tiem_an_vat_cua_Aley/?v=4','play'],
-['DeskBuddy','deskbuddy-2.8.4-weather.svg',['Màn hình ESP32 · 5 ảnh','ESP32 display · 5 images'],['Mình làm DeskBuddy để theo dõi máy in 3D ngay trên bàn làm việc. Cùng màn hình cảm ứng đó, bạn có thể bật đèn, xem thời tiết và hẹn giờ cho một phiên tập trung.','I built DeskBuddy to monitor a 3D printer from my desk. The same touchscreen lets you switch on a light, check the weather and set a timer for a focus session.'],base+'DeskBuddy','open'],
+['DeskBuddy','deskbuddy-r10.png',['Màn hình ESP32 · Vỏ in 3D','ESP32 display · 3D-printed case'],['Mình làm DeskBuddy để theo dõi máy in 3D ngay trên bàn làm việc. Cùng màn hình cảm ứng đó, bạn có thể bật đèn, xem thời tiết và hẹn giờ cho một phiên tập trung.','I built DeskBuddy to monitor a 3D printer from my desk. The same touchscreen lets you switch on a light, check the weather and set a timer for a focus session.'],base+'DeskBuddy','open'],
 ['Mini Ruler','mini-ruler.png',['Thước cuộn 1 m · In 3D','1 m tape measure · 3D print'],['Mình thiết kế vỏ thước bỏ túi với nắp tháo rời để có thể thay phần thân mà vẫn dùng lại nắp cũ. Video mô phỏng cho thấy cách hai phần khớp với nhau.','I designed a pocket tape measure with a removable lid so the body can be replaced independently. The rotating view shows how the two parts fit together.']]
 ];
 // Details stay out of the compact cards and the featured carousel.
@@ -72,7 +72,8 @@ const notes={
   ['Sau giờ cao điểm','Between rushes','Ghé Kho hàng để bổ sung nguyên liệu và xem mục tiêu trong Nhật ký tiệm. Qua từng ca, bạn sẽ mở thêm trà tắc, bò viên, tôm viên và cá nhỏ chiên giòn.','Restock ingredients and check the shop journal for goals. Later shifts unlock kumquat tea, beef balls, shrimp balls and crispy little fish.'],
   ['Chơi tiếp vào lần sau','Pick up where you left off','Dùng cảm ứng trên điện thoại hoặc chuột và bàn phím trên máy tính. Tiệm tự lưu nếu trình duyệt cho phép lưu dữ liệu. Mở lại cùng địa chỉ trên cùng trình duyệt để chơi tiếp.','Play by touch on a phone or with a mouse and keyboard on desktop. Progress saves locally when browser storage is available. Return to the same address in the same browser to continue.']
  ],
- 'deskbuddy-2.8.4-weather.svg':[
+ 'deskbuddy-r10.png':[
+  ['Vỏ in 3D','Enclosure design','Mình thiết kế vỏ R10 màu vàng với mặt trước màu đen và đế GOFA tháo nhanh. Ăng-ten trang trí gắn bằng hai nam châm Ø5 × 2 mm. Khớp chữ D giữ ăng-ten đúng hướng.','I designed the yellow R10 enclosure with a black front panel and a quick-release GOFA dock. Two 5 × 2 mm magnets hold the decorative antenna in place. A D-shaped joint keeps it aligned.'],
   ['Tại bàn làm việc','At your desk','Vuốt giữa năm màn hình để xem chất lượng không khí, bật đèn hoặc bắt đầu một phiên tập trung. Bạn cũng có thể đặt lời nhắc nghỉ mắt và ghi số cốc nước đã uống.','Swipe between five screens to check air quality, turn on a light or start a focus session. You can also set eye break reminders and track how much water you drink.'],
   ['Điều khiển nhạc','Music controls','Khi Nest Mini phát nhạc qua Google Cast trên cùng mạng Wi-Fi, tên bài hiện phía trên đồng hồ. Chạm vào tên bài để phát, tạm dừng, chỉnh âm lượng hoặc chuyển bài nếu ứng dụng hỗ trợ.','When a Nest Mini on the same Wi-Fi network plays music via Google Cast, the track title appears above the clock. Tap it to play, pause, adjust the volume or skip tracks in supported apps.'],
   ['Theo dõi bản in','Monitor a print','DeskBuddy kết nối với Klipper qua Moonraker để hiển thị lớp đang in, nhiệt độ và thời gian còn lại. Bạn có thể tạm dừng hoặc tiếp tục ngay trên màn hình cảm ứng.','DeskBuddy connects to Klipper through Moonraker to show layer number, temperatures and time remaining. Pause or resume a print from the touchscreen.'],
@@ -158,10 +159,6 @@ function projectImage(img,name=''){
   const alt=detail?l(['Aley cầm ly trà chanh bên cạnh Bảo và bé mèo ở quầy, giao diện v4','Aley holding a lemon tea beside Bảo and the shop cat at the counter, interface v4']):'';
   return '<img '+attrs+' src="assets/'+img+'?v=4" alt="'+alt+'">';
  }
- if(img==='deskbuddy-2.8.4-weather.svg'){
-  const alt=detail?l(['DeskBuddy v2.8.4 · Thời tiết, AQI và tên bài hát trên Nest Mini, dữ liệu minh họa','DeskBuddy v2.8.4 · Weather, AQI and the current Nest Mini track with sample data']):'';
-  return '<img '+attrs+' src="assets/'+img+'?v=2" alt="'+alt+'">';
- }
  if(img!=='mini-ruler.png')return '<img '+attrs+' src="assets/'+img+'" alt="'+name+'">';
  const image=(file,alt)=>'<img '+(detail?'':'loading="lazy"')+' src="assets/'+file+'" alt="'+(detail?alt:'')+'">';
  const views=image(img,name)+image('mini-ruler-lid.png',l(['Mặt trong nắp V3','Inside of the V3 lid']))+image('mini-ruler-boss.png',l(['Trụ vít trên nắp','Screw boss on the lid']));
@@ -175,7 +172,12 @@ function project(i){
  const meta=desk?'ESP32 · LVGL · v2.8.4':l(sub);
  const action=cta==='play'?'<div class="actions play-game"><a class="download" target="_blank" rel="noopener noreferrer" href="'+url+'">'+t(cta)+svg('ext',16)+'</a></div>':url?link(url,t(cta)):'';
  show('<h2 id="modalTitle">'+name+'</h2><div class="meta">'+meta+'</div><p>'+l(desc)+'</p>'+action+projectImage(img,name)+detailNotes(img));
- if(desk)setupDeskGallery($('#content .preview'));
+ if(desk){
+  const shortcut=document.createElement('button');
+  shortcut.className='external case-link';
+  $('#content .external').after(shortcut);
+  setupDeskGallery($('#content .preview'),{shortcut});
+ }
  const video=$('.ruler-video');
  if(video)$('dialog').addEventListener('close',()=>video.pause(),{once:true});
 }

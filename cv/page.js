@@ -17,7 +17,7 @@
   get('dialog img').src=el.querySelector('img').src;
   get('dialog img').alt=el.querySelector('img').alt;
   box.showModal();
-  if(el.dataset.title==='DeskBuddy')setupDeskGallery(get('dialog img'));
+  if(el.dataset.title==='DeskBuddy')setupDeskGallery(get('dialog img'),{showCover:true});
   box.firstElementChild.scrollTop=0;
  });
  get('#close').onclick=()=>box.close();

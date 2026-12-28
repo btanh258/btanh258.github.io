@@ -3,6 +3,7 @@
 dialog[aria-labelledby=gallery-name]:has(.desk-gallery){width:min(94vw,800px)}
 dialog:has(.desk-gallery) .row{z-index:1}
 #content:has(.desk-gallery)>.external{margin-bottom:12px}
+#content .case-link{margin-left:18px}
 .desk-gallery img{width:100%;aspect-ratio:16/9;border-radius:12px;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
 .desk-gallery img:active{cursor:grabbing}
 .desk-gallery>div{display:flex;align-items:center;justify-content:space-between;padding-top:12px;gap:8px}
@@ -11,3 +12,7 @@ dialog:has(.desk-gallery) .row{z-index:1}
 .desk-gallery button{width:42px;height:42px;flex-shrink:0;border-radius:50%;background:var(--wash,var(--soft));color:var(--brand,var(--blue))}
 .desk-gallery button:hover{filter:brightness(.94)}
 @media(max-width:500px){.desk-gallery [aria-live]{flex-direction:column;font-size:14px}.desk-gallery small{font-size:12px}}
+/* Keep the antenna and dock visible in wide cards and the full gallery. */
+.project img[src$="deskbuddy-r10.png"],.gallery img[src$="deskbuddy-r10.png"],.desk-gallery img[src$="deskbuddy-r10.png"]{
+ object-fit:contain;object-position:center;object-view-box:inset(15% 0 0);background:#fcfaf4
+}
