@@ -15,7 +15,7 @@
  document.querySelectorAll('button.gallery').forEach(el=>el.onclick=()=>{
   get('#gallery-name').textContent=el.dataset.title;
   get('dialog img').src=el.querySelector('img').src;
-  get('dialog img').alt=el.dataset.title;
+  get('dialog img').alt=el.querySelector('img').alt;
   box.showModal();
   box.firstElementChild.scrollTop=0;
  });

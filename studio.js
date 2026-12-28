@@ -29,7 +29,7 @@ const apps=[
 ].map(([repo,name,icon,shot,version,short,long])=>({repo,name,icon,shot,version,short,long,url:base+repo}));
 const projects=[
 ['Tiệm ăn vặt của Aley','game.png',['Game trên trình duyệt','Browser game'],['Pha trà chanh, chiên xiên que và phục vụ những vị khách mèo trong con hẻm nhỏ.','Make lemonade, fry skewers and serve the cats who visit your snack stall.'],'https://btanh258.github.io/Tiem_an_vat_cua_Aley/','play'],
-['DeskBuddy','desk.png',['Màn hình ESP32','ESP32 display'],['Xem thời tiết, lịch âm, điều khiển thiết bị trong nhà và theo dõi máy in 3D Klipper từ bàn làm việc.','Check the weather and lunar calendar, control smart devices and monitor your Klipper printer at your desk.'],base+'DeskBuddy','open'],
+['DeskBuddy','deskbuddy-2.8.4.svg',['Màn hình ESP32','ESP32 display'],['Xem thời tiết, lịch âm, điều khiển thiết bị trong nhà và theo dõi máy in 3D Klipper từ bàn làm việc.','Check the weather and lunar calendar, control smart devices and monitor your Klipper printer at your desk.'],base+'DeskBuddy','open'],
 ['Mini Ruler','mini-ruler.png',['Vỏ thước cuộn in 3D','3D-printed tape measure case'],['Vỏ thước cuộn 1 m có lỗ gắn móc khóa. Bản V6 có kích thước 35 × 35 × 11,4 mm, dùng hai vít M2 × 6 để cố định nắp.','A compact case for a 1 m tape measure with a keyring hole. The V6 case measures 35 × 35 × 11.4 mm and uses two M2 × 6 screws to secure the lid.']]
 ];
 const version=a=>'<span class="version" data-repo="'+a.repo+'">'+a.version+'</span>';
@@ -97,6 +97,10 @@ function info(i){
 function projectImage(img,name=''){
  const detail=Boolean(name);
  const attrs=detail?'class="preview"':'loading="lazy"';
+ if(img==='deskbuddy-2.8.4.svg'&&detail){
+  const alt=l(['DeskBuddy v2.8.4 · Màn hình chờ khi phát nhạc, dữ liệu minh họa','DeskBuddy v2.8.4 · Music standby display with sample data']);
+  return '<img class="preview" src="assets/'+img+'" alt="'+alt+'">';
+ }
  if(img!=='mini-ruler.png')return '<img '+attrs+' src="assets/'+img+'" alt="'+name+'">';
  const image=(file,alt)=>'<img '+(detail?'':'loading="lazy"')+' src="assets/'+file+'" alt="'+(detail?alt:'')+'">';
  const views=image(img,name)+image('mini-ruler-lid.png',l(['Mặt trong nắp V3','Inside of the V3 lid']))+image('mini-ruler-boss.png',l(['Trụ vít trên nắp','Screw boss on the lid']));
