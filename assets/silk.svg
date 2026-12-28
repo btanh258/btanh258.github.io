@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 390" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sky" x2=".82" y2=".55"><stop stop-color="#f3fcfb"/><stop offset=".55" stop-color="#d6f7f5"/><stop offset="1" stop-color="#98e2e3"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2=".95" y2=".26"><stop stop-color="#b6eee4"/><stop offset=".4" stop-color="#e5fffd"/><stop offset=".76" stop-color="#81d4d9"/><stop offset="1" stop-color="#63b8ca"/></linearGradient>
+<linearGradient id="b" x1=".3" y1=".18" x2=".48" y2=".88"><stop stop-color="#faffff"/><stop offset=".45" stop-color="#b0efe9"/><stop offset="1" stop-color="#47bdc5"/></linearGradient>
+<linearGradient id="c" x1=".6" y1="0" x2=".9" y2=".85"><stop stop-color="#eafffa"/><stop offset=".45" stop-color="#8cdfe0"/><stop offset="1" stop-color="#239cb3"/></linearGradient>
+<linearGradient id="d" x1=".5" y1="0" x2=".6" y2="1"><stop stop-color="#c2fbef"/><stop offset=".72" stop-color="#62cace"/><stop offset="1" stop-color="#3fadc5"/></linearGradient>
+<linearGradient id="veil"><stop stop-color="#edfbfa"/><stop offset=".3" stop-color="#eefbfa" stop-opacity=".95"/><stop offset=".66" stop-color="#e7fafa" stop-opacity="0"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1240v390H0z"/>
+<path fill="url(#a)" opacity=".74" d="M360 410C757 350 632 -245 1360 -70V450Z"/>
+<path fill="url(#b)" d="M268 423C800 460 615 0 1260 -55V430Z"/>
+<path fill="url(#c)" d="M406 398C975 383 765 -14 1322 -14V430Z"/>
+<path fill="url(#d)" d="M369 432C870 319 892 429 1260 24V440Z"/>
+<path fill="url(#b)" d="M431 444C865 323 1083 416 1280 180V455Z"/>
+<path fill="url(#veil)" d="M0 0h1240v390H0z"/>
+</svg>
