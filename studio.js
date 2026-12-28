@@ -30,7 +30,7 @@ const apps=[
 const projects=[
 ['Tiệm ăn vặt của Aley','game.png',['Game trên trình duyệt','Browser game'],['Pha trà chanh, chiên xiên que và phục vụ những vị khách mèo trong con hẻm nhỏ.','Make lemonade, fry skewers and serve the cats who visit your snack stall.'],'https://btanh258.github.io/Tiem_an_vat_cua_Aley/','play'],
 ['DeskBuddy','desk.png',['Màn hình ESP32','ESP32 display'],['Xem thời tiết, lịch âm, điều khiển thiết bị trong nhà và theo dõi máy in 3D Klipper từ bàn làm việc.','Check the weather and lunar calendar, control smart devices and monitor your Klipper printer at your desk.'],base+'DeskBuddy','open'],
-['Mini 35','mini35.png',['Vỏ thước cuộn in 3D','3D-printed tape measure case'],['Vỏ thước cuộn 1 m có lỗ gắn móc khóa. Bản V6 có kích thước 35 × 35 × 11,4 mm, dùng hai vít M2 × 6 để cố định nắp.','A compact case for a 1 m tape measure with a keyring hole. The V6 case measures 35 × 35 × 11.4 mm and uses two M2 × 6 screws to secure the lid.']]
+['Mini Ruler','mini-ruler.png',['Vỏ thước cuộn in 3D','3D-printed tape measure case'],['Vỏ thước cuộn 1 m có lỗ gắn móc khóa. Bản V6 có kích thước 35 × 35 × 11,4 mm, dùng hai vít M2 × 6 để cố định nắp.','A compact case for a 1 m tape measure with a keyring hole. The V6 case measures 35 × 35 × 11.4 mm and uses two M2 × 6 screws to secure the lid.']]
 ];
 const version=a=>'<span class="version" data-repo="'+a.repo+'">'+a.version+'</span>';
 const download=(a,hero=false)=>'<a class="download" aria-label="'+t('download')+' '+a.name+'" href="'+(a.missing?a.url+'/releases/latest':a.url+'/releases/latest/download/'+a.repo+'.exe')+'">'+svg('download',hero?19:16)+t(hero?'win':'download')+'</a>';
@@ -83,7 +83,7 @@ function render(){
  }
  $('#indicators').innerHTML=apps.map((a,i)=>'<button data-slide="'+i+'" aria-label="'+a.name+'"></button>').join('');
  feature(active);catalog();
- $('#projects-grid').innerHTML=projects.map(([name,img,sub],i)=>'<button class="project" data-project="'+i+'"><img loading="lazy" src="assets/'+img+'" alt=""><span>'+name+'<small>'+l(sub)+'</small></span>'+svg('chev')+'</button>').join('');
+ $('#projects-grid').innerHTML=projects.map(([name,img,sub],i)=>'<button class="project" data-project="'+i+'">'+projectImage(img)+'<span>'+name+'<small>'+l(sub)+'</small></span>'+svg('chev')+'</button>').join('');
 }
 function show(html){
  $('#content').innerHTML=html;
@@ -94,9 +94,19 @@ function info(i){
  const a=apps[i];
  show('<h2 id="modalTitle">'+a.name+'</h2><div class="meta">'+version(a)+' · Windows x64 · EXE</div><p>'+l(a.long)+'</p><div class="actions">'+download(a)+link(a.url+'/releases',t('release'))+'</div><img class="preview" src="assets/'+a.shot+'" alt="'+t('preview')+' '+a.name+'">'+link(a.url,t('open')));
 }
+function projectImage(img,name=''){
+ const detail=Boolean(name);
+ const attrs=detail?'class="preview"':'loading="lazy"';
+ if(img!=='mini-ruler.png')return '<img '+attrs+' src="assets/'+img+'" alt="'+name+'">';
+ const image=(file,alt)=>'<img '+(detail?'':'loading="lazy"')+' src="assets/'+file+'" alt="'+(detail?alt:'')+'">';
+ const views=image(img,name)+image('mini-ruler-lid.png',l(['Mặt trong nắp V3','Inside of the V3 lid']))+image('mini-ruler-boss.png',l(['Trụ vít trên nắp','Screw boss on the lid']));
+ const panel='<span class="ruler-views">'+views+'</span>';
+ if(!detail)return panel;
+ return panel+'<p class="ruler-note">'+l(['Nắp V3 có hai trụ Ø5,00 mm với lỗ mồi Ø1,70 mm. Thân V6 có bệ Ø5,20 mm. Nếu đã có nắp V3, bạn chỉ cần in lại thân.','The V3 lid has two Ø5.00 mm bosses with Ø1.70 mm pilot holes. The V6 body has Ø5.20 mm seats. If you already have a V3 lid, only the body needs reprinting.'])+'</p>';
+}
 function project(i){
  const [name,img,sub,desc,url,cta]=projects[i];
- show('<h2 id="modalTitle">'+name+'</h2><div class="meta">'+l(sub)+'</div><p>'+l(desc)+'</p>'+(url?link(url,t(cta)):'')+'<img class="preview" src="assets/'+img+'" alt="'+name+'">');
+ show('<h2 id="modalTitle">'+name+'</h2><div class="meta">'+l(sub)+'</div><p>'+l(desc)+'</p>'+(url?link(url,t(cta)):'')+projectImage(img,name));
 }
 $('#about').onclick=()=>show('<h2 id="modalTitle">Bạch Tuấn Anh</h2><div class="meta">'+l(['Kỹ sư CAE · An toàn va chạm ô tô','CAE Engineer · Automotive Crash Safety'])+'</div><p>'+l(['Mình là Tuấn Anh. Mình có hơn 3 năm kinh nghiệm mô phỏng va chạm toàn xe. Ngoài công việc kỹ thuật, mình viết ứng dụng Windows, làm thiết bị ESP32 và thiết kế mẫu in 3D. BTA Studio là nơi mình chia sẻ những dự án này.','I’m Tuấn Anh, a CAE engineer with over three years of experience in full-vehicle crash simulation. Outside of engineering work, I build Windows utilities, ESP32 devices and 3D prints. I share those projects here at BTA Studio.'])+'</p><h3>'+l(['Mô phỏng và thiết kế','Simulation and design'])+'</h3><p>'+l(['Mình dùng ANSA để chia lưới, thiết lập mô hình LS-DYNA rồi so sánh kết quả va chạm bằng META và Animator. Khi đánh giá một thay đổi về kết cấu, mình xem cả độ xâm nhập và năng lượng hấp thụ để đề xuất điều chỉnh vật liệu hoặc chiều dày chi tiết.','I use ANSA to mesh and set up LS-DYNA models, then compare crash results in META and Animator. To evaluate a structural change, I examine intrusion and energy absorption before recommending adjustments to material or part thickness.'])+'</p><h3>'+l(['Học vấn','Education'])+'</h3><p>'+l(['Kỹ thuật ô tô · Trường Đại học Bách khoa, ĐHQG-HCM','Automotive Engineering · Ho Chi Minh City University of Technology'])+'</p>'+'<div class="actions contact">'+link(base,'GitHub · btanh258')+link($('#facebook').href,'Facebook · BachTuanAnhh')+'</div>');
 $('#close').onclick=()=>$('dialog').close();
