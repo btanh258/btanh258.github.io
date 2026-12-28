@@ -26,6 +26,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Build product pages and validate links
         run: |
+          if ! git diff --quiet -- assets/*.png; then
+            python3 -m pip install --only-binary=:all: Pillow==12.2.0
+            python3 .github/previews.py
+          fi
           node .github/build.cjs
           python3 .github/package.py _site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5

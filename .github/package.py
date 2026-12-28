@@ -8,7 +8,7 @@ import sys
 
 origin = 'https://btanh258.github.io/'
 suffixes = {'.html', '.css', '.js', '.svg', '.webp', '.png', '.woff2', '.ttf', '.ico'}
-extra = {'assets/OFL.txt', 'assets/three-LICENSE.txt', 'cv/mini-ruler.mp4',
+extra = {'assets/OFL.txt', 'cv/mini-ruler.mp4',
          'cv/Bach-Tuan-Anh-CV-EN.pdf', 'cv/Bach-Tuan-Anh-CV-VI.pdf'}
 files = {'index.html', 'style.css', 'studio.js'}
 tracked = subprocess.check_output(['git', 'ls-files', '--', 'assets', 'cv', 'apps', 'projects'], text=True)

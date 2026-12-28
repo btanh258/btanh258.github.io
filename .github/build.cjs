@@ -1,3 +1,4 @@
+const gallery=require('./gallery.cjs');
 // Generate static, shareable pages from the same catalog as the quick views.
 const fs=require('node:fs');
 const {createHash}=require('node:crypto');
@@ -6,10 +7,12 @@ const {updated,repos}=require('./releases.json');
 const origin='https://btanh258.github.io/';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const write=(path,data)=>fs.writeFileSync(path,data.replace(/\r\n/g,'\n')+'\n','utf8');
+const hashes=require('./previews.json');
 const meta={};
 for(const a of apps){
  const r=repos[a.repo],file=a.shot.split('?')[0];
  const image=createHash('sha256').update(fs.readFileSync('assets/'+file)).digest('hex').slice(0,10);
+ if(hashes[file.slice(0,-4)]!==image)throw Error('Refresh previews with python .github/previews.py');
  meta[a.repo]={tag:r.tag,exe:!!r.filename,at:Date.parse(updated),image};
  a.shot=file+'?v='+image;
 }
@@ -51,18 +54,18 @@ for(const lang of ['vi','en']) for(const [idx,p] of catalog.entries()){
  const path=paths[p.key]+'/',folder=path+t('','en/'),root=t('../../','../../../'),assets=root+'assets/';
  const canonical=origin+folder, other=t('en/','../'),locale=t('vi-VN','en-GB');
  const date=d=>new Date(d).toLocaleDateString(locale,{timeZone:'UTC',year:'numeric',month:'short',day:'numeric'});
- const r=repos[p.repo],repo=base+p.repo,desk=p.repo==='DeskBuddy',mini=!p.repo,game=p.key==='game.png',model=desk||mini;
- const desc=l(p.desc),name=p.name,cover=p.app?assets+p.shot:mini?root+'cv/mini-ruler-view.webp':assets+p.key.replace('.png','.webp');
- const full=p.app?cover:mini?assets+'mini-ruler.png':assets+p.key+(game?'?v=4':'');
+ const r=repos[p.repo],repo=base+p.repo,desk=p.repo==='DeskBuddy',mini=!p.repo,game=p.key==='game.png',device=desk||mini;
+ const desc=l(p.desc),name=p.name,cover=p.app?assets+'preview/'+p.shot.replace('.png','.webp'):mini?root+'cv/mini-ruler-view.webp':assets+p.key.replace('.png','.webp');
+ const full=p.app?assets+p.shot:mini?assets+'mini-ruler.png':assets+p.key+(game?'?v=4':'');
  const heroAlt=desk?t('Bản dựng vỏ R10 và đế GOFA','R10 case and GOFA dock render'):name;
- const heading=game?t('Ca bán hàng đầu tiên','Your first shift'):model?t('Thiết kế và tính năng','Design and features'):t('Hướng dẫn nhanh','Quick start');
+ const heading=game?t('Ca bán hàng đầu tiên','Your first shift'):device?t('Thiết kế và tính năng','Design and features'):t('Hướng dẫn nhanh','Quick start');
  const next=catalog[(idx+1)%catalog.length];
  const href=key=>root+paths[key]+'/'+t('','en/')+'index.html';
  const version=r?esc(r.tag):t('Thân V6 · Nắp V3','V6 body · V3 lid');
  const size=r?.bytes?(r.bytes/1e6).toLocaleString(locale,{maximumFractionDigits:2})+' MB':'';
  const binary=r?.filename?repo+'/releases/download/'+encodeURIComponent(r.tag)+'/'+encodeURIComponent(r.filename):repo+'/releases/latest';
  const action=mini?'#viewer':game?p.url:desk?repo+'/releases/latest':binary;
- const label=mini?t('Xem mô hình 3D','View 3D model'):game?t('Chơi ngay','Play now'):desk?t('Xem firmware','View firmware'):r.filename?t('Tải cho Windows','Download for Windows'):t('Xem bản phát hành','View release');
+ const label=mini?t('Xoay 360°','Rotate 360°'):game?t('Chơi ngay','Play now'):desk?t('Xem firmware','View firmware'):r.filename?t('Tải cho Windows','Download for Windows'):t('Xem bản phát hành','View release');
  const steps=notes[p.key].map(([vn,us,v,e])=>`<div><dt>${esc(t(vn,us))}</dt><dd>${esc(t(v,e))}</dd></div>`).join('');
  const releases=r?r.releases.map(entry=>{
   const translation=titles[p.repo][tags[p.repo].indexOf(entry.tag)];
@@ -71,11 +74,15 @@ for(const lang of ['vi','en']) for(const [idx,p] of catalog.entries()){
  }).join(''):'';
  const sections=r?`<section class="line" id="updates"><div><h2>${t('Lịch sử phiên bản','Release history')}</h2><a href="${repo}/releases">${t('Tất cả phiên bản','All versions')} ${icon('external')}</a></div><ul>${releases}</ul></section>`:'';
  const stats=r?`<div class="stats"><span>${version} · ${date(r.releases[0].date)}</span>${size?`<span>${p.app?'EXE':game?'ZIP':'BIN'} · ${size}</span>`:''}<span>${r.downloads.toLocaleString(locale)} ${t('lượt tải tệp','file downloads')}</span></div>`:`<div class="stats"><span>${version}</span><span>35 × 35 × 11${t(',','.') }4 mm</span></div>`;
- const media=mini?`<video muted controls playsinline preload="none" poster="${cover}" src="${root}cv/mini-ruler.mp4" aria-label="${t('Thân và nắp của Mini Ruler','Mini Ruler lid and body')}"></video>`:
- `<a id="zoom" href="${full}" aria-label="${t('Phóng to','Enlarge')} ${name}"><img src="${cover}" alt="${heroAlt}" fetchpriority="high"><span>${icon('zoom')}</span></a>`;
- const showcase=desk?`<section class="line"><div><h2>${t('Giao diện','Interface')}</h2><p>ESP32 · LVGL · 320 × 240</p></div><div class="screens"><img src="${assets}deskbuddy-2.8.4-weather.svg?v=2" loading="lazy" alt="DeskBuddy"></div></section>`:
+ const media=gallery({p,assets,cover,full,t,esc,icon})||(mini?`<video muted controls playsinline preload="none" poster="${cover}" src="${root}cv/mini-ruler.mp4" aria-label="${t('Thân và nắp của Mini Ruler','Mini Ruler lid and body')}"></video>`:
+ `<a id="zoom" href="${full}" aria-label="${t('Phóng to','Enlarge')} ${name}"><img src="${cover}" alt="${heroAlt}" fetchpriority="high"><span>${icon('zoom')}</span></a>`);
+ const showcase=desk?`<section class="line" id="screens"><div><h2>${t('Giao diện','Interface')}</h2><p>ESP32 · LVGL · 320 × 240</p></div><div class="screens"><img src="${assets}deskbuddy-2.8.4-weather.svg?v=2" loading="lazy" alt="DeskBuddy"></div></section>`:
  mini?`<section class="line"><div><h2>${t('Chi tiết lắp ráp','Assembly details')}</h2><p>${t('Hai vít M2 × 6','Two M2 × 6 screws')}</p></div><div class="parts">${['mini-ruler','mini-ruler-lid','mini-ruler-boss'].map((f,i)=>`<a href="${assets}${f}.png"><img loading="lazy" src="${assets}${f}.webp" alt="${t(['Vỏ thước','Nắp V3','Trụ bắt vít'][i],['Case','V3 lid','Screw boss'][i])}"></a>`).join('')}</div></section>`:'';
- const viewer=model?`<section class="line" id="viewer"><div><h2>${t('Khám phá 3D','Explore in 3D')}</h2><p>${t('Mô hình minh họa phần vỏ. Tải khi bạn chọn xem.','Simplified exterior model. Loaded on request.')}</p></div><div class="model" data-model="${desk?'desk':'mini'}"><img loading="lazy" src="${cover}" alt="${heroAlt}"><button type="button" class="primary" data-load>${icon('box')}${t('Mở mô hình 3D','Load 3D model')}</button></div></section>`:'';
+ const viewer=device?`<section class="line" id="viewer"><div><h2>${t('Xoay 360°','360° view')}</h2><p>${desk?t('Ba phần của vỏ R10 gồm thân, khung màn hình và nắp lưng. Kéo ngang để xoay hoặc tách vỏ để xem các khớp lắp.','Explore the R10 shell, display frame and rear cover. Drag sideways to rotate or separate the parts to see how they fit.'):t('Thân V6 và nắp V3. Kéo ngang để xoay hoặc tách nắp để xem bên trong.','V6 body and V3 lid. Drag sideways to rotate or lift the lid to see inside.')}</p></div>
+ <div class="turntable">
+ <div class="turn-stage"><img src="${assets}turn/${desk?'desk':'mini'}-poster.webp" alt="${desk?t('Vỏ DeskBuddy R10','DeskBuddy R10 enclosure'):'Mini Ruler'}" loading="lazy"><button class="primary" id="load-turn">${icon('box')}${t('Mở góc xoay 360°','Load 360° view')}</button></div>
+ <div class="turn-controls" hidden><input type="range" min="0" max="35" value="0" aria-label="${t('Góc xoay','Rotation angle')}"><button id="separate" aria-pressed="false">${desk?t('Tách vỏ','Separate parts'):t('Tách nắp','Lift lid')}</button><button id="magnify" aria-pressed="false">${icon('zoom')}${t('Phóng to','Zoom in')}</button></div>
+ </div></section>`:'';
  const category=p.app?t('Ứng dụng Windows','Windows apps'):t('Dự án','Projects');
  const share=t('Sao chép liên kết','Copy link');
  const markup=`<!doctype html>
@@ -84,16 +91,16 @@ for(const lang of ['vi','en']) for(const [idx,p] of catalog.entries()){
 <title>${name} · BTA Studio</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="vi" href="${origin}${path}"><link rel="alternate" hreflang="en" href="${origin}${path}en/">
 <meta property="og:title" content="${name} · BTA Studio"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${new URL(full,canonical).href}"><meta property="og:type" content="website">
-<link rel="icon" href="${assets}bta.svg"><link rel="stylesheet" href="${assets}product.css?v=1">
+<link rel="icon" href="${assets}bta.svg"><link rel="stylesheet" href="${assets}product.css?v=2">
 ${desk?`<link rel="stylesheet" href="${assets}desk-gallery.css?v=4"><script defer src="${assets}desk-gallery.js?v=5"></script>`:''}
-<script defer src="${assets}product.js?v=1"></script></head>
+<script defer src="${assets}product.js?v=2"></script></head>
 <body data-root="${root}"><header><div class="wrap"><a class="brand" href="${root}index.html"><img width="33" height="33" alt="" src="${assets}bta.svg">BTA Studio</a><div class="tools"><a id="lang" href="${other}index.html" lang="${t('en','vi')}"><img width="22" alt="" src="${assets}${t('en','vi')}.svg">${t('EN','VI')}</a><button id="theme" aria-label="${t('Giao diện tối','Dark mode')}">${icon('moon')}</button></div></div></header>
 <main class="wrap">
 <div class="trail"><a href="${root}index.html#${p.app?'apps':'projects'}">${icon('back')}${category}</a><button id="share" aria-live="polite">${icon('link')}<span>${share}</span></button></div>
 <section class="lead ${p.app?'app':desk?'desk':game?'game':'ruler'}" data-id="${p.repo||'mini'}">
 <div class="intro">${p.app?`<img class="logo" width="64" height="64" alt="" src="${assets}${p.icon}">`:''}<h1>${name}</h1>
 ${stats}<p>${esc(desc)}</p><div class="actions"><a class="primary" href="${esc(action)}">${icon(mini?'box':p.app?'download':'external')}${label}</a>
-${model?`<a href="${desk?'#viewer':'#guide'}">${desk?t('Mô hình 3D','3D model'):t('Cách lắp ráp','Assembly')}</a>`:game?`<a href="${binary}">${t('Tải bản offline','Offline ZIP')}</a>`:`<a href="#updates">${t('Phiên bản','Releases')}</a>`}</div></div><div class="media">${media}</div>
+${device?`<a href="${desk?'#viewer':'#guide'}">${desk?t('Xoay vỏ 360°','360° enclosure'):t('Cách lắp ráp','Assembly')}</a>`:game?`<a href="${binary}">${t('Tải bản offline','Offline ZIP')}</a>`:`<a href="#updates">${t('Phiên bản','Releases')}</a>`}</div></div>${p.app||desk?media:`<div class="media">${media}</div>`}
 </section>
 <section class="line" id="guide"><div><h2>${heading}</h2>${r?`<a href="${repo}">GitHub ${icon('external')}</a>`:''}</div><dl>${steps}</dl></section>
 ${showcase}${viewer}${sections}

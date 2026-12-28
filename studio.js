@@ -40,12 +40,35 @@ function keycap(letter,n){
  return '<div class="key k'+n+'"><div class="plastic">'+Array.from({length:1+28/keyStep},(_,i)=>'<span style="--z:'+i*keyStep+'"></span>').join('')+'<strong>'+(n?letter:'<svg viewBox="0 0 100 100"><path d="M19 19 50 82 81 19" fill="none" stroke="white" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>')+'</strong></div></div>';
 }
 const keys='<div class="keys">'+['V','ă','Đ','ô','ư'].map(keycap).join('')+'</div>';
-function feature(i){
- active=(i+apps.length)%apps.length;
+// Keep decoded previews available across carousel turns. Never clear the current
+// slide until its replacement is ready, even if the user swipes repeatedly.
+const previews=new Map();
+let requested=0,turn=0;
+function preload(i,priority='low'){
+ if(previews.has(i))return previews.get(i);
+ const app=apps[i],shot=new Image(),icon=new Image();
+ shot.className='shot';icon.className='bigIcon';shot.alt=icon.alt='';
+ shot.fetchPriority=priority;shot.decoding='async';
+ icon.src='assets/'+app.icon;
+ shot.src='assets/preview/'+app.shot.replace('.png','.webp');
+ const ready=shot.decode().catch(()=>{
+  shot.src='assets/'+app.shot;
+  return shot.decode();
+ }).then(()=>[shot,icon]).catch(()=>{previews.delete(i);return [icon]});
+ previews.set(i,ready);
+ return ready;
+}
+async function feature(i){
+ const id=++turn;
+ requested=(i+apps.length)%apps.length;
+ const nodes=requested?await preload(requested,'high'):null;
+ if(id!==turn)return;
+ active=requested;
  const a=apps[active];
  $('.hero').dataset.app=active;
  $('.featured').innerHTML='<div class="title"><h1>'+a.name+'</h1>'+version(a)+'</div><p>'+l(a.long)+'</p><div class="actions">'+download(a,true)+'<button class="detail" data-info="'+active+'">'+t('detail')+svg('chev',16)+'</button></div>';
- $('#art').innerHTML=active?'<img class="shot" src="assets/'+a.shot+'" alt=""><img class="bigIcon" src="assets/'+a.icon+'" alt="">':keys;
+ if(nodes)$('#art').replaceChildren(...nodes);
+ else if(!$('#art .keys'))$('#art').innerHTML=keys;
  document.querySelectorAll('#indicators button').forEach((b,j)=>b.setAttribute('aria-pressed',j===active));
 }
 function normalize(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g,'').replace(/đ/g,'d')}
@@ -94,12 +117,12 @@ function show(html){
 function info(i){
  const a=apps[i];
  const alt=a.repo==='GoViet'?l(['Gõ Việt · Thẻ Gõ thử với giao diện Giáng sinh','Gõ Việt · Typing preview with the Christmas theme']):t('preview')+' '+a.name;
- show('<h2 id="modalTitle">'+a.name+'</h2><div class="meta">'+version(a)+' · Windows x64 · EXE</div><p>'+l(introductions[a.repo])+'</p><div class="actions">'+download(a)+pageLink(a.repo)+link(a.url+'/releases',t('release'))+'</div><img class="preview" src="assets/'+a.shot+'" alt="'+alt+'">'+detailNotes(a.repo)+link(a.url,t('open')));
+ show('<h2 id="modalTitle">'+a.name+'</h2><div class="meta">'+version(a)+' · Windows x64 · EXE</div><p>'+l(introductions[a.repo])+'</p><div class="actions">'+download(a)+pageLink(a.repo)+link(a.url+'/releases',t('release'))+'</div><img class="preview" src="assets/preview/'+a.shot.replace('.png','.webp')+'" alt="'+alt+'">'+detailNotes(a.repo)+link(a.url,t('open')));
 }
 function projectImage(img,name=''){
  const detail=Boolean(name);
  const image=(file,alt)=>{
-  const src=detail?file+(file==='game.png'?'?v=4':''):file.replace(/\.png$/,'.webp');
+  const src=detail&&file==='deskbuddy-r10.png'?file:file.replace(/\.png$/,'.webp');
   const attrs=detail?(file.startsWith('mini-ruler')?'':'class="preview"'):'loading="lazy" fetchpriority="low"';
   return '<img '+attrs+' decoding="async" src="assets/'+src+'" alt="'+(detail?alt:'')+'">';
  };
@@ -138,11 +161,11 @@ $('.search').insertAdjacentHTML('afterbegin',svg('search',17));
 $('#find').oninput=catalog;
 $('#empty button').onclick=()=>{$('#find').value='';catalog();$('#find').focus()};
 $('#list').onclick=()=>{rows=true;catalog()};$('#grid').onclick=()=>{rows=false;catalog()};
-$('#prev').onclick=()=>feature(active-1);$('#next').onclick=()=>feature(active+1);
-$('.hero').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();feature(active+(e.key==='ArrowLeft'?-1:1))}};
+$('#prev').onclick=()=>feature(requested-1);$('#next').onclick=()=>feature(requested+1);
+$('.hero').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();feature(requested+(e.key==='ArrowLeft'?-1:1))}};
 let touch;
 $('.hero').addEventListener('touchstart',e=>touch=e.touches[0],{passive:true});
-$('.hero').addEventListener('touchend',e=>{const p=e.changedTouches[0];if(touch&&Math.abs(touch.clientX-p.clientX)>Math.max(50,Math.abs(touch.clientY-p.clientY)*1.5))feature(active+Math.sign(touch.clientX-p.clientX))},{passive:true});
+$('.hero').addEventListener('touchend',e=>{const p=e.changedTouches[0];if(touch&&Math.abs(touch.clientX-p.clientX)>Math.max(50,Math.abs(touch.clientY-p.clientY)*1.5))feature(requested+Math.sign(touch.clientX-p.clientX))},{passive:true});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const {slide,info:id,project:p}=b.dataset;
@@ -170,6 +193,14 @@ for(const app of apps){
  pending.push(app);
 }
 render();
+const network=navigator.connection;
+if(!network?.saveData&&!['slow-2g','2g'].includes(network?.effectiveType)){
+ requestAnimationFrame(()=>{
+  for(const i of [1,4,2,3])preload(i);
+ });
+}else{
+ $('.hero').addEventListener('pointerenter',()=>preload((requested+1)%apps.length||1),{once:true});
+}
 function openDeskGallery(){
  if(location.hash==='#deskbuddy'&&!$('dialog').open){
   project(projects.findIndex(([name])=>name==='DeskBuddy'));

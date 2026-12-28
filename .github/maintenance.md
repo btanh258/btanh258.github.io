@@ -8,6 +8,8 @@ From a clean checkout with GitHub CLI authenticated, Python 3 and Node.js, run `
 
 Downloads count installer and archive files on stable releases, including older versions. They are not unique visitors. Keep Windows builds named <repo>.exe. To update a Windows preview, include a public PNG in docs/bta-studio.png at the next release tag, at most 1,000,000 bytes with each dimension between 240 and 4096 pixels. Fallback paths and the original curated versions are in sync.py. Review the image and release text for private details before publishing the release. Device and game images remain curated.
 
-## Viewer
+## Media
 
-The checked-in viewer is loaded only by the 3D buttons. To rebuild it, use three@0.180.0 and esbuild@0.25.11 in a temporary directory. Place scene.js alongside three.module.js and three.core.js from the three build directory. Copy examples/jsm/geometries/RoundedBoxGeometry.js as Round.js and change its import from 'three' to './three.module.js'. Bundle scene.js with esbuild --bundle --minify --format=iife. Save the output as assets/viewer.js, remove trailing whitespace and bump the viewer URL in assets/product.js. Keep assets/three-LICENSE.txt. The geometry is illustrative and independent of manufacturing files.
+Use python .github/previews.py with Pillow installed when changing the five source PNGs. Commit assets/preview and .github/previews.json along with the new originals. CI also encodes any image refreshed during a release sync. Additional screenshots in assets/gallery come from the app documentation, including ScreenShotTool commit dc2b505f. Keep their captions and order in .github/gallery.cjs. The DeskBuddy angles use the original project renders.
+
+The turntables were rendered locally from the Mini Ruler V6 body and V3 lid and the DeskBuddy R10 shell, display frame and rear cover. Each contains 36 angles in row-major order, 6 columns, 640 × 480 per frame. Publish only rendered images and video. Keep manufacturing files outside the repository.

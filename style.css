@@ -1,8 +1,6 @@
 @font-face{font-family:Be;src:url(assets/be-400.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Be;src:url(assets/be-500.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:Be;src:url(assets/be-600.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:Be;src:url(assets/be-700.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:Be;src:url(assets/be-800.woff2) format('woff2');font-weight:800;font-display:swap}
 :root{--paper:#f8fafb;--surface:white;--ink:#131f2a;--secondary:#536373;--brand:#006e66;--wash:#e8f6f3;--line:#dfe7eb;--ring:#008c82;--shade:0 4px 18px #1b36450b,0 1px 4px #182d3c0b;color-scheme:light;scroll-behavior:smooth;scrollbar-color:#85b6b0 var(--paper);font-family:Be,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
 :root[data-theme=dark]{--paper:#0d151d;--surface:#18232e;--ink:#f3faf9;--secondary:#b5c6d3;--brand:#80e5d7;--wash:#193b3c;--line:#324452;--ring:#6ce5da;--shade:0 5px 18px #0002;color-scheme:dark}
 *{box-sizing:border-box}
@@ -15,8 +13,8 @@ button:focus-visible,a:focus-visible,.hero:focus-visible{outline:3px solid var(-
 header{background:var(--surface);border-bottom:1px solid var(--line)}
 .head,.tools,nav,.title,.actions,.bar,.options,footer,#layout,.search,.arrows,#indicators{display:flex;align-items:center}
 .head{height:74px;justify-content:space-between}
-.brand{font-size:21px;letter-spacing:-.04em;font-weight:800;gap:9px}
-.tools{font-size:14px;font-weight:500}
+.brand{font-size:21px;letter-spacing:-.04em;font-weight:700;gap:9px}
+.tools{font-size:14px;font-weight:600}
 nav{font-size:18px;font-weight:600;gap:clamp(14px,2.5vw,36px)}nav>*{min-height:48px;white-space:nowrap}nav>*:hover,.tools>*:hover,.external:hover,#back:hover{color:var(--brand)}
 .tools{gap:16px}
 .tools button,.tools a{min-height:36px}
@@ -127,7 +125,7 @@ input::placeholder{color:var(--secondary)}
 .project small{display:block;font-weight:400;letter-spacing:0;margin-top:3px}
 .project svg{margin-right:20px}
 .credits{display:flex;align-items:center;gap:22px}
-#facebook{font-weight:500;min-height:34px}
+#facebook{font-weight:600;min-height:34px}
 #facebook:hover{color:var(--brand)}
 .contact{row-gap:2px}
 footer.wrap{margin-top:54px;border-top:1px solid var(--line);font-size:14px;color:var(--secondary);padding-block:26px 38px}
