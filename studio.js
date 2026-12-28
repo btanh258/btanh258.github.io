@@ -25,13 +25,68 @@ const apps=[
 ['ScreenShotTool','ScreenShotTool','shot.ico','shot.png','v1.8.0',['Chụp, chú thích và ghim ảnh màn hình.','Capture, annotate and pin screenshots.'],['Nhấn Alt + X để chụp một vùng hoặc cửa sổ. Thêm ghi chú, làm mờ thông tin và ghim ảnh lên màn hình.','Press Alt + X to capture a region or window. Annotate, blur private details and pin your capture.']],
 ['TaskbarWidget','TaskbarWidget','task.ico','task.png','v1.3.5',['Xem pin Bluetooth và hiệu năng máy.','Check Bluetooth batteries and PC performance.'],['Xem pin thiết bị Bluetooth, mức sử dụng CPU, GPU, RAM và tốc độ mạng ngay trên thanh tác vụ.','Check Bluetooth battery levels, CPU, GPU, RAM and network speeds right on your taskbar.']],
 ['AutoClickTool','AutoClickTool','auto.png','click.png','v1.4.2',['Ghi và phát lại thao tác chuột, bàn phím.','Record and replay mouse and keyboard actions.'],['Ghi lại chuỗi thao tác chuột và bàn phím để tự động hóa những công việc lặp lại trên Windows.','Record and replay mouse clicks and keystrokes for repetitive Windows tasks.']],
-['YouTubeDownloader','YouTubeDownloader','yt.png','video.png','v3.5.1',['Tải video và danh sách phát YouTube.','Download YouTube videos and playlists.'],['Lưu video và danh sách phát bạn có quyền tải. Mở ứng dụng ngay từ trình duyệt Chrome hoặc Edge.','Save videos and playlists you have permission to download. Launch the app from Chrome or Edge.']]
+['YouTubeDownloader','YouTubeDownloader','yt.png','video.png','v3.5.3',['Tải video và danh sách phát YouTube.','Download YouTube videos and playlists.'],['Lưu video và danh sách phát bạn có quyền tải. Mở ứng dụng ngay từ trình duyệt Chrome hoặc Edge.','Save videos and playlists you have permission to download. Launch the app from Chrome or Edge.']]
 ].map(([repo,name,icon,shot,version,short,long])=>({repo,name,icon,shot,version,short,long,url:base+repo}));
 const projects=[
-['Tiệm ăn vặt của Aley','game.png',['Game trên trình duyệt','Browser game'],['Pha trà chanh, chiên xiên que và phục vụ những vị khách mèo trong con hẻm nhỏ.','Make lemonade, fry skewers and serve the cats who visit your snack stall.'],'https://btanh258.github.io/Tiem_an_vat_cua_Aley/','play'],
-['DeskBuddy','deskbuddy-2.8.4.svg',['Màn hình ESP32','ESP32 display'],['Xem thời tiết, lịch âm, điều khiển thiết bị trong nhà và theo dõi máy in 3D Klipper từ bàn làm việc.','Check the weather and lunar calendar, control smart devices and monitor your Klipper printer at your desk.'],base+'DeskBuddy','open'],
-['Mini Ruler','mini-ruler.png',['Vỏ thước cuộn in 3D','3D-printed tape measure case'],['Vỏ thước cuộn 1 m có lỗ gắn móc khóa. Bản V6 có kích thước 35 × 35 × 11,4 mm, dùng hai vít M2 × 6 để cố định nắp.','A compact case for a 1 m tape measure with a keyring hole. The V6 case measures 35 × 35 × 11.4 mm and uses two M2 × 6 screws to secure the lid.']]
+['Tiệm ăn vặt của Aley','game.png',['Game nấu ăn · Chơi trên web','Cooking game · Play online'],['Cùng Aley mở quầy ăn vặt trong hẻm. Mỗi vị khách mèo có một món quen và một câu chuyện riêng. Lúc vắng khách, thử vuốt ve bé mèo ngồi bên quầy.','Run a tiny alley snack stall with Aley. Each feline regular has a favorite order and a story. When the queue clears, try petting the cat beside the counter.'],'https://btanh258.github.io/Tiem_an_vat_cua_Aley/','play'],
+['DeskBuddy','deskbuddy-2.8.4.svg',['Màn hình ESP32 · Dùng thử','ESP32 display · Try demo'],['Mình làm DeskBuddy để theo dõi máy in 3D ngay trên bàn làm việc. Cùng màn hình cảm ứng đó, bạn có thể bật đèn, xem thời tiết và hẹn giờ cho một phiên tập trung.','I built DeskBuddy to monitor a 3D printer from my desk. The same touchscreen lets you switch on a light, check the weather and set a timer for a focus session.'],base+'DeskBuddy','open'],
+['Mini Ruler','mini-ruler.png',['Thước cuộn 1 m · In 3D','1 m tape measure · 3D print'],['Mình thiết kế vỏ thước bỏ túi với nắp tháo rời để có thể thay phần thân mà vẫn dùng lại nắp cũ. Video mô phỏng cho thấy cách hai phần khớp với nhau.','I designed a pocket tape measure with a removable lid so the body can be replaced independently. The rotating view shows how the two parts fit together.']]
 ];
+// Details stay out of the compact cards and the featured carousel.
+const introductions={
+ GoViet:['Khi viết tài liệu tiếng Việt xen tên tệp và thuật ngữ tiếng Anh, bạn có thể giữ nguyên chế độ Telex. Gõ Việt hỗ trợ cả VNI, gõ tắt và tự thêm dấu theo ngữ cảnh.','Write Vietnamese alongside file names and English terms while staying in Telex mode. Gõ Việt also supports VNI, text shortcuts and context-aware accents.'],
+ ScreenShotTool:['Chụp một phần cửa sổ, đánh dấu vị trí cần sửa rồi gửi cho đồng nghiệp. Khi cần so sánh hai phiên bản, bạn có thể ghim ảnh cũ ngay bên cạnh cửa sổ đang làm việc.','Capture part of a window, mark the exact spot that needs a change and share it with a colleague. To compare two versions, pin the earlier capture beside your work.'],
+ TaskbarWidget:['Theo dõi tải CPU, GPU, RAM và tốc độ mạng ngay khi đang chạy ứng dụng. Một dải riêng trên thanh tác vụ hiển thị mức pin của các thiết bị Bluetooth tương thích.','Keep CPU, GPU, memory and network readings in view while you work. A separate taskbar strip shows battery levels for supported Bluetooth devices.'],
+ AutoClickTool:['Nếu phải lặp lại cùng một chuỗi nhấp chuột và phím tắt, bạn có thể ghi thành kịch bản để dùng lại. Mỗi lần chạy, bạn tự chọn tốc độ, số vòng lặp và thời gian chờ.','Record a sequence of mouse clicks and keyboard shortcuts once, then replay it for repetitive tasks. Choose the speed, repeat count and start delay for each run.'],
+ YouTubeDownloader:['Chọn từng video trong danh sách phát để lưu dưới dạng MP4 hoặc chỉ lấy phần âm thanh MP3. Ứng dụng chạy trực tiếp từ tệp EXE và có tiện ích đi kèm cho Chrome và Edge.','Select individual playlist entries to save as MP4 video or MP3 audio. The Windows app runs from a single EXE and has a companion extension for Chrome and Edge.']
+};
+const notes={
+ GoViet:[
+  ['Gõ thử trước khi bật','Try it first','Mở Gõ thử, chọn Telex hoặc VNI và viết vài dòng. Khi đã quen tay, bật Bộ gõ để dùng trong các ứng dụng khác. Gõ Việt xử lý văn bản ngay trên máy.','Open Gõ thử and type a few lines in Telex or VNI. Turn on Bộ gõ when you’re ready to type in other apps. Text processing happens on your PC.'],
+  ['Viết xen kẽ hai ngôn ngữ','Mix Vietnamese and English','Trong Telex, gõ file.exxe để được file.exe. Theo thiết lập mặc định, nhấn Esc trước dấu cách để lấy lại chuỗi phím vừa gõ.','In Telex, type file.exxe to get file.exe. With the default settings, press Esc before the next space to restore your original keystrokes.'],
+  ['Cụm từ dùng thường xuyên','Text shortcuts','Trong Gõ tắt, tạo một từ viết tắt cho chữ ký hoặc câu trả lời bạn thường dùng.','Use Gõ tắt to turn a short alias into a signature or a reply you use often.']
+ ],
+ ScreenShotTool:[
+  ['Chọn vùng chụp','Choose a region','Nhấn Alt + X rồi bấm vào khung đang sáng hoặc kéo chuột để chọn một vùng. Ảnh được sao chép ngay và lưu trong Ảnh gần đây.','Press Alt + X and click the highlighted area or drag to define a region. The capture goes to your clipboard and your recent images.'],
+  ['Gửi hướng dẫn bằng ảnh','Explain a step','Từ thông báo, chọn Chỉnh sửa để đánh dấu nút cần bấm bằng mũi tên, tô sáng một dòng hoặc thêm chú thích. Nhấn Ctrl + C để sao chép rồi Ctrl + V để dán vào cuộc trò chuyện.','Choose Edit in the notification. Draw an arrow to a button, highlight a line or add a label. Press Ctrl + C to copy, then Ctrl + V to paste into a conversation.'],
+  ['Giữ ảnh để đối chiếu','Keep a reference handy','Chọn Ghim để giữ ảnh trên màn hình khi đổi cửa sổ. Nếu cần lưu bản đã chỉnh sửa, nhấn Ctrl + S trước khi đóng.','Pin the capture to keep it visible while switching windows. Press Ctrl + S before closing the editor to save your changes.']
+ ],
+ TaskbarWidget:[
+  ['Chọn chỉ số cần xem','Choose your readings','Nhấp phải vào dải chỉ số để mở Overview. Bấm biểu tượng con mắt cạnh từng mục để chỉ giữ lại những số liệu bạn muốn xem thường xuyên.','Right-click the strip to open Overview. Use the eye beside each reading to choose what stays on your taskbar.'],
+  ['Sắp xếp thanh tác vụ','Arrange the two strips','Trong System và Bluetooth, bạn có thể đặt tải CPU, GPU và RAM ở một bên, pin tai nghe hoặc chuột tương thích ở bên còn lại.','Use System and Bluetooth to put CPU, GPU and memory readings on one side and battery levels for supported headphones or mice on the other.'],
+  ['Chu kỳ cập nhật','Refresh intervals','Mặc định, ứng dụng đọc chỉ số hệ thống mỗi 2 giây và pin mỗi 60 giây. Bạn có thể đổi riêng hai khoảng này.','System readings refresh every 2 seconds by default and battery levels every 60 seconds. You can adjust the intervals independently.']
+ ],
+ AutoClickTool:[
+  ['Ghi một lần','Record a sequence','Chọn Ghi mới rồi thực hiện các bước cần lặp lại. Nhấn F12 để dừng ghi và lưu kịch bản thành tệp JSON.','Select Ghi mới to start recording, perform the steps once, then press F12 to stop and save the sequence as a JSON file.'],
+  ['Chạy thử một vòng','Test a single pass','Đặt tốc độ 0,5× và một vòng lặp. Thêm vài giây chờ để chuyển sang cửa sổ đích sau khi bấm Chạy kịch bản.','Set playback to 0.5× for one pass. Add a short delay so you can switch to the target window after starting playback.'],
+  ['Điều khiển khi phát','Control playback','Khi đã kiểm tra vị trí bấm, bạn có thể đổi sang tốc độ 1× hoặc 2×. Nhấn F11 để dừng phát bất cứ lúc nào.','Once the clicks land where you expect, switch to 1× or 2× speed. Press F11 at any time to stop playback.']
+ ],
+ YouTubeDownloader:[
+  ['Chọn nội dung','Choose what to save','Dán liên kết đến video của bạn hoặc nội dung bạn được phép tải. Với danh sách phát, đánh dấu từng video cần lưu và theo dõi tiến độ riêng của từng mục.','Paste a link to your own video or one you have permission to download. For a playlist, select individual entries and follow each item’s progress.'],
+  ['Định dạng và thư mục','Format and destination','Chọn MP4 để giữ hình và tiếng hoặc MP3 nếu chỉ cần âm thanh. Kiểm tra thư mục đích trước khi bắt đầu.','Choose MP4 for video with sound or MP3 for audio only. Check the destination folder before you start.'],
+  ['Tra cứu ngay trong ứng dụng','Search the built-in guide','Nhấn F1 rồi Ctrl + F để tìm hướng dẫn có ảnh, kể cả khi đang tải. Bạn có thể tra cứu khi ngoại tuyến.','Press F1, then Ctrl + F to search the illustrated guide while a download is running. The guide is also available offline.']
+ ],
+ 'game.png':[
+  ['Ca đầu tiên','Your first shift','Đọc phiếu gọi món, chọn đúng cỡ ly rồi pha trà chanh hoặc thả xiên vào chảo. Khi kim vào vùng vàng, gắp xiên lên để có cơ hội nhận thêm tiền boa nếu giao đúng đơn.','Read the ticket, pick the right cup size and mix lemonade or fry skewers. Lift a skewer when the needle reaches the yellow zone for a tip on a correct order.'],
+  ['Sau giờ cao điểm','Between rushes','Ghé Kho hàng để bổ sung nguyên liệu và xem mục tiêu trong Nhật ký tiệm. Qua từng ca, bạn sẽ mở thêm trà tắc, bò viên, tôm viên và cá nhỏ chiên giòn.','Restock ingredients and check the shop journal for goals. Later shifts unlock kumquat tea, beef balls, shrimp balls and crispy little fish.'],
+  ['Chơi tiếp vào lần sau','Pick up where you left off','Dùng cảm ứng trên điện thoại hoặc chuột và bàn phím trên máy tính. Tiệm tự lưu nếu trình duyệt cho phép lưu dữ liệu. Mở lại cùng địa chỉ trên cùng trình duyệt để chơi tiếp.','Play by touch on a phone or with a mouse and keyboard on desktop. Progress saves locally when browser storage is available. Return to the same address in the same browser to continue.']
+ ],
+ 'deskbuddy-2.8.4.svg':[
+  ['Tại bàn làm việc','At your desk','Vuốt giữa năm màn hình để xem chất lượng không khí, bật đèn hoặc bắt đầu một phiên tập trung. Trên thiết bị thật, bạn có thể đặt nhắc nghỉ mắt và ghi số cốc nước đã uống.','Swipe between five screens to check air quality, turn on a light or start a focus session. The physical device also supports break reminders and water tracking.'],
+  ['Theo dõi bản in','Monitor a print','DeskBuddy kết nối với Klipper qua Moonraker để hiển thị lớp đang in, nhiệt độ và thời gian còn lại. Bạn có thể tạm dừng hoặc tiếp tục ngay trên màn hình cảm ứng.','DeskBuddy connects to Klipper through Moonraker to show layer number, temperatures and time remaining. Pause or resume a print from the touchscreen.'],
+  ['Phần cứng và giao diện','Hardware and interface','Firmware dùng LVGL trên ESP32 CYD JC2432W328C với màn hình 320 × 240. Khi chuyển sang GOFA, thiết bị nhận chỉ dẫn đường từ điện thoại qua Bluetooth LE.','The firmware uses LVGL on an ESP32 CYD JC2432W328C with a 320 × 240 display. GOFA mode receives navigation cues from a phone over Bluetooth LE.']
+ ],
+ 'mini-ruler.png':[
+  ['Kích thước lắp ráp','Assembled dimensions','Vỏ 35 × 35 × 11,4 mm chứa thước cuộn dài 1 m. Lỗ ở góc vỏ dùng để luồn khoen móc khóa.','The 35 × 35 × 11.4 mm case holds a 1 m tape. A hole in the corner takes a key ring.'],
+  ['Liên kết nắp và thân','How the lid fits','Nắp V3 có hai trụ Ø5,00 mm với lỗ mồi Ø1,70 mm. Hai bệ Ø5,20 mm trên thân V6 định vị trụ trước khi siết hai vít M2 × 6.','The V3 lid has two 5.00 mm diameter bosses with 1.70 mm pilot holes. The matching 5.20 mm seats in the V6 body locate the bosses before the two M2 × 6 screws are tightened.'],
+  ['Tận dụng nắp đã in','Reuse an existing lid','Nếu đã có nắp V3, bạn chỉ cần in thân V6. Video cho thấy vị trí hai trụ khi nắp tách khỏi thân.','If you already have the V3 lid, print only the V6 body. The video shows where the two bosses sit as the lid lifts off.']
+ ]
+};
+function detailNotes(key){
+ const title=key==='game.png'?['Cách chơi','How to play']:key==='mini-ruler.png'?['Thiết kế và lắp ráp','Design and assembly']:key.startsWith('deskbuddy-')?['Trên thiết bị thật','On the device']:['Hướng dẫn nhanh','Quick start'];
+ return '<div class="project-notes"><h3>'+l(title)+'</h3><dl>'+notes[key].map(([vn,us,vi,eng])=>'<div><dt>'+l([vn,us])+'</dt><dd>'+l([vi,eng])+'</dd></div>').join('')+'</dl></div>';
+}
+
 const version=a=>'<span class="version" data-repo="'+a.repo+'">'+a.version+'</span>';
 const download=(a,hero=false)=>'<a class="download" aria-label="'+t('download')+' '+a.name+'" href="'+(a.missing?a.url+'/releases/latest':a.url+'/releases/latest/download/'+a.repo+'.exe')+'">'+svg('download',hero?19:16)+t(hero?'win':'download')+'</a>';
 const link=(url,label)=>'<a class="external" target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+svg('ext',16)+'</a>';
@@ -92,7 +147,7 @@ function show(html){
 }
 function info(i){
  const a=apps[i];
- show('<h2 id="modalTitle">'+a.name+'</h2><div class="meta">'+version(a)+' · Windows x64 · EXE</div><p>'+l(a.long)+'</p><div class="actions">'+download(a)+link(a.url+'/releases',t('release'))+'</div><img class="preview" src="assets/'+a.shot+'" alt="'+t('preview')+' '+a.name+'">'+link(a.url,t('open')));
+ show('<h2 id="modalTitle">'+a.name+'</h2><div class="meta">'+version(a)+' · Windows x64 · EXE</div><p>'+l(introductions[a.repo])+'</p><div class="actions">'+download(a)+link(a.url+'/releases',t('release'))+'</div><img class="preview" src="assets/'+a.shot+'" alt="'+t('preview')+' '+a.name+'">'+detailNotes(a.repo)+link(a.url,t('open')));
 }
 function projectImage(img,name=''){
  const detail=Boolean(name);
@@ -106,11 +161,17 @@ function projectImage(img,name=''){
  const views=image(img,name)+image('mini-ruler-lid.png',l(['Mặt trong nắp V3','Inside of the V3 lid']))+image('mini-ruler-boss.png',l(['Trụ vít trên nắp','Screw boss on the lid']));
  const panel='<span class="ruler-views">'+views+'</span>';
  if(!detail)return panel;
- return panel+'<p class="ruler-note">'+l(['Nắp V3 có hai trụ Ø5,00 mm với lỗ mồi Ø1,70 mm. Thân V6 có bệ Ø5,20 mm. Nếu đã có nắp V3, bạn chỉ cần in lại thân.','The V3 lid has two Ø5.00 mm bosses with Ø1.70 mm pilot holes. The V6 body has Ø5.20 mm seats. If you already have a V3 lid, only the body needs reprinting.'])+'</p>';
+ return '<video class="ruler-video" controls muted playsinline preload="none" src="cv/mini-ruler.mp4" poster="cv/mini-ruler-view.png" aria-label="'+l(['Nắp và thân Mini Ruler xoay và tách rời','Mini Ruler case and lid rotating and separating'])+'"></video>'+panel;
 }
-function project(i){
+function project(i,demo=false){
  const [name,img,sub,desc,url,cta]=projects[i];
- show('<h2 id="modalTitle">'+name+'</h2><div class="meta">'+l(sub)+'</div><p>'+l(desc)+'</p>'+(url?link(url,t(cta)):'')+projectImage(img,name));
+ const desk=name==='DeskBuddy';
+ const meta=desk?'ESP32 · LVGL · v2.8.4':l(sub);
+ const action=cta==='play'?'<div class="actions play-game"><a class="download" target="_blank" rel="noopener noreferrer" href="'+url+'">'+t(cta)+svg('ext',16)+'</a></div>':url?link(url,t(cta)):'';
+ show('<h2 id="modalTitle">'+name+'</h2><div class="meta">'+meta+'</div><p>'+l(desc)+'</p>'+action+projectImage(img,name)+detailNotes(img));
+ if(desk)setupDeskGallery($('#content .preview'),demo);
+ const video=$('.ruler-video');
+ if(video)$('dialog').addEventListener('close',()=>video.pause(),{once:true});
 }
 $('#about').onclick=()=>show('<h2 id="modalTitle">Bạch Tuấn Anh</h2><div class="meta">'+l(['Kỹ sư CAE · An toàn va chạm ô tô','CAE Engineer · Automotive Crash Safety'])+'</div><p>'+l(['Mình là Tuấn Anh. Mình có hơn 3 năm kinh nghiệm mô phỏng va chạm toàn xe. Ngoài công việc kỹ thuật, mình viết ứng dụng Windows, làm thiết bị ESP32 và thiết kế mẫu in 3D. BTA Studio là nơi mình chia sẻ những dự án này.','I’m Tuấn Anh, a CAE engineer with over three years of experience in full-vehicle crash simulation. Outside of engineering work, I build Windows utilities, ESP32 devices and 3D prints. I share those projects here at BTA Studio.'])+'</p><h3>'+l(['Mô phỏng và thiết kế','Simulation and design'])+'</h3><p>'+l(['Mình dùng ANSA để chia lưới, thiết lập mô hình LS-DYNA rồi so sánh kết quả va chạm bằng META và Animator. Khi đánh giá một thay đổi về kết cấu, mình xem cả độ xâm nhập và năng lượng hấp thụ để đề xuất điều chỉnh vật liệu hoặc chiều dày chi tiết.','I use ANSA to mesh and set up LS-DYNA models, then compare crash results in META and Animator. To evaluate a structural change, I examine intrusion and energy absorption before recommending adjustments to material or part thickness.'])+'</p><h3>'+l(['Học vấn','Education'])+'</h3><p>'+l(['Kỹ thuật ô tô · Trường Đại học Bách khoa, ĐHQG-HCM','Automotive Engineering · Ho Chi Minh City University of Technology'])+'</p>'+'<div class="actions contact">'+link(base,'GitHub · btanh258')+link($('#facebook').href,'Facebook · BachTuanAnhh')+'</div>');
 $('#close').onclick=()=>$('dialog').close();
@@ -138,6 +199,14 @@ document.addEventListener('click',e=>{
  if(p!==undefined)project(+p);
 });
 render();
+function openDeskDemo(){
+ if(location.hash==='#deskbuddy'&&!$('dialog').open){
+  project(projects.findIndex(([name])=>name==='DeskBuddy'),true);
+  $('dialog').addEventListener('close',()=>{history.replaceState(null,'','#projects');$('#projects').scrollIntoView({behavior:'instant'})},{once:true});
+ }
+}
+window.addEventListener('hashchange',openDeskDemo);
+openDeskDemo();
 async function latest(a){
  const key='release-'+a.repo;
  try{

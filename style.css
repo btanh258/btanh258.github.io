@@ -16,8 +16,8 @@ header{background:var(--surface);border-bottom:1px solid var(--line)}
 .head,.tools,nav,.title,.actions,.bar,.options,footer,#layout,.search,.arrows,#indicators{display:flex;align-items:center}
 .head{height:74px;justify-content:space-between}
 .brand{font-size:21px;letter-spacing:-.04em;font-weight:800;gap:9px}
-nav,.tools{font-size:14px;font-weight:500}
-nav{gap:36px}nav>*{min-height:42px}nav>*:hover,.tools>*:hover,.external:hover,#back:hover{color:var(--brand)}
+.tools{font-size:14px;font-weight:500}
+nav{font-size:18px;font-weight:600;gap:clamp(14px,2.5vw,36px)}nav>*{min-height:48px;white-space:nowrap}nav>*:hover,.tools>*:hover,.external:hover,#back:hover{color:var(--brand)}
 .tools{gap:16px}
 .tools button,.tools a{min-height:36px}
 #lang{font-size:13px;gap:6px}#lang img{border-radius:2px;box-shadow:0 0 0 1px #91abc333}#mode{width:32px;border-radius:50%}#mode:hover{background:var(--wash)}
@@ -113,7 +113,18 @@ input::placeholder{color:var(--secondary)}
 #content .ruler-views{border-radius:12px;aspect-ratio:2}
 .ruler-views img{grid-column:auto;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;aspect-ratio:auto}
 .ruler-views img:first-child{grid-row:1/3}
-#content p.ruler-note{font-size:14px;margin-bottom:0}
+#content .project-notes h3{font-size:19px;margin:24px 0 10px}
+.project-notes dl{margin:0}
+.project-notes dl>div{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:28% 1fr;gap:14px;font-size:14px;line-height:1.65}
+.project-notes dt{font-weight:600}
+.project-notes dd{margin:0;color:var(--secondary)}
+#content:has(.desk-demo:not([hidden])) .project-notes{display:none}
+.ruler-video{display:block;width:100%;aspect-ratio:16/11;background:#eaf1f7;border-radius:12px;margin:16px 0 8px}
+#content .play-game+.preview{width:100%}
+@media(max-width:540px){
+ .project-notes dl>div{grid-template-columns:1fr;gap:4px}
+ #content .project-notes{order:2}
+}
 .project img[src$="deskbuddy-2.8.4.svg"]{object-position:center}
 .project span{padding:18px 20px 21px}
 .project small{display:block;font-weight:400;letter-spacing:0;margin-top:3px}
@@ -134,6 +145,7 @@ body:has(dialog[open]){overflow:hidden}
 .meta{margin-top:6px}
 .preview{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:10px}
 @media(max-width:1150px){
+nav{font-size:16px}
 .wrap{width:93%}#catalog{gap:11px}.app{padding:16px 12px}.app .version{right:12px;top:18px}.app p{font-size:13px}
 .featured{left:4%;width:48%}.featured p{max-width:385px}.name{font-size:1.36vw}.actions{gap:16px}
 }
@@ -149,9 +161,9 @@ nav{gap:15px}.tools{gap:10px}#github span,#github svg:last-child{display:none}
 .rows .app img{grid-row:1/3}
 .rows .app .version{grid-column:2}
 }
-@media(max-width:845px){.head{flex-wrap:wrap;height:auto;padding-top:12px}nav{order:3;width:100%;justify-content:center;gap:6vw;font-size:13px;margin-top:4px}}
+@media(max-width:845px){.head{flex-wrap:wrap;height:auto;padding-top:12px}nav{order:3;width:100%;justify-content:center;gap:6vw;font-size:16px;margin-top:4px}}
 @media(max-width:730px){
-.wrap{width:92%}.head{flex-wrap:wrap;height:auto;padding-top:13px}.brand{font-size:19px}.brand img{width:31px;height:31px}nav{order:3;width:100%;justify-content:center;gap:clamp(7px,4vw,30px);margin-top:4px;font-size:clamp(11px,3.1vw,13px)}
+.wrap{width:92%}.head{flex-wrap:wrap;height:auto;padding-top:13px}.brand{font-size:19px}.brand img{width:31px;height:31px}nav{order:3;width:100%;justify-content:center;gap:clamp(6px,3vw,24px);margin-top:4px;font-size:clamp(12px,3.85vw,16px)}
 .hero{height:495px;margin-top:17px;border-radius:21px}
 #art{width:min(100%,390px);left:50%;transform:translateX(-50%);height:205px;top:0}
 .featured{top:44%;width:90%;left:5%;transform:none}
