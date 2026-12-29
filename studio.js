@@ -19,12 +19,12 @@ function getPref(key){try{return localStorage.getItem(key)}catch{return null}}
 function savePref(key,value){try{localStorage.setItem(key,value)}catch{/* Private mode can disable storage. */}}
 let en=getPref('bta-lang')==='en', dark=getPref('bta-theme')==='dark', active=0, rows=false;
 const l=pair=>pair[Number(en)], t=k=>l(strings[k]);
-function pageLink(key){
+function pageLink(key,anchor='',label=['Mở trang riêng','Full page']){
  const path=paths[key]+'/'+(en?'en/':'')+(location.protocol==='file:'?'index.html':'');
- return '<a class="external full-link" href="'+path+'">'+l(['Mở trang riêng','Full page'])+svg('chev',16)+'</a>';
+ return '<a class="external full-link" href="'+path+anchor+'">'+l(label)+svg('chev',16)+'</a>';
 }
 function detailNotes(key){
- const title=key==='game.png'?['Cách chơi','How to play']:key==='mini-ruler.png'?['Thiết kế và lắp ráp','Design and assembly']:key.startsWith('deskbuddy-')?['Tính năng DeskBuddy','DeskBuddy features']:['Hướng dẫn nhanh','Quick start'];
+ const title=key==='game.png'?['Cách chơi','How to play']:(key==='mini-ruler.png'||key==='clock-c3.png')?['Thiết kế và lắp ráp','Design and assembly']:key.startsWith('deskbuddy-')?['Tính năng DeskBuddy','DeskBuddy features']:['Hướng dẫn nhanh','Quick start'];
  return '<div class="project-notes"><h3>'+l(title)+'</h3><dl>'+notes[key].map(([vn,us,vi,eng])=>'<div><dt>'+l([vn,us])+'</dt><dd>'+l([vi,eng])+'</dd></div>').join('')+'</dl></div>';
 }
 
@@ -137,8 +137,9 @@ function project(i){
  const [name,img,sub,desc,url,cta]=projects[i];
  const desk=name==='DeskBuddy';
  const meta=desk?'ESP32 · LVGL · '+published.DeskBuddy.tag:l(sub);
- const action=cta==='play'?'<div class="actions play-game"><a class="download" target="_blank" rel="noopener noreferrer" href="'+url+'">'+t(cta)+svg('ext',16)+'</a></div>':url?link(url,t(cta)):'';
- show('<h2 id="modalTitle">'+name+'</h2><div class="meta">'+meta+'</div><p>'+l(desc)+'</p><div class="project-links">'+action+pageLink(img)+'</div>'+projectImage(img,name)+detailNotes(img));
+ const clock=img==='clock-c3.png';
+ const action=clock?pageLink(img,'#viewer',['Xoay 3D','Explore in 3D']):cta==='play'?'<div class="actions play-game"><a class="download" target="_blank" rel="noopener noreferrer" href="'+url+'">'+t(cta)+svg('ext',16)+'</a></div>':url?link(url,t(cta)):'';
+ show('<h2 id="modalTitle">'+name+'</h2><div class="meta">'+meta+'</div><p>'+l(desc)+'</p><div class="project-links">'+action+(clock?pageLink(img,'',['Chi tiết và tải tệp','Details and downloads']):pageLink(img))+'</div>'+projectImage(img,name)+detailNotes(img));
  if(desk){
   const shortcut=document.createElement('button');
   shortcut.className='external case-link';

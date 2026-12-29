@@ -41,6 +41,12 @@ const galleries={
   ['guide','Tra cứu hướng dẫn trong ứng dụng','Search the in-app guide'],
   ['video-dark','Tải video · Chế độ tối','Video downloads · Dark mode']
  ],
+ 'Clock-C3':[
+  ['','Vỏ R1 và nút chỉnh sáng','R1 case and brightness button'],
+  ['straight','Màn hình LED bốn số','Four-digit LED display'],
+  ['rear','Khay ba pin AAA','Three-AAA battery holder'],
+  ['open','Bố trí bo mạch bên trong','Board layout inside the case']
+ ],
  DeskBuddy:[
   ['','Vỏ R10 và đế GOFA','R10 enclosure and GOFA dock'],
   ['P2-De','Đế GOFA tháo nhanh','Quick-release GOFA dock'],

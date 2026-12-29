@@ -9,6 +9,7 @@ const apps=[
 const projects=[
 ['Tiệm ăn vặt của Aley','game.png',['Game nấu ăn · Giao diện v4','Cooking game · v4 interface'],['Bảo vừa đạp xe đến tiệm và gọi một ly trà chanh cỡ M. Cùng cô chủ Aley pha ly đầu tiên, chiên xiên cho những vị khách mèo tiếp theo và tranh thủ vuốt ve bé mèo bên quầy.','Bảo has just cycled over for a medium lemon tea. Help Aley mix the first drink, fry skewers for the next feline customers and pet the shop cat between orders.'],'https://btanh258.github.io/Tiem_an_vat_cua_Aley/?v=4','play'],
 ['DeskBuddy','deskbuddy-r10.png',['Màn hình ESP32 · Vỏ in 3D','ESP32 display · 3D-printed case'],['Mình làm DeskBuddy để theo dõi máy in 3D ngay trên bàn làm việc. Cùng màn hình cảm ứng đó, bạn có thể bật đèn, xem thời tiết và hẹn giờ cho một phiên tập trung.','I built DeskBuddy to monitor a 3D printer from my desk. The same touchscreen lets you switch on a light, check the weather and set a timer for a focus session.'],base+'DeskBuddy','open'],
+['Clock-C3','clock-c3.png',['Đồng hồ ESP32-C3 · 3 pin AAA','ESP32-C3 clock · 3 AAA batteries'],['Mình làm chiếc đồng hồ để bàn này để xem giờ mà không cần cắm dây. Màn hình LED bốn số luôn sáng, còn nút cam trên vỏ in 3D cho phép chỉnh độ sáng bằng một tay.','I built this desk clock to keep the time in sight without a power cord. The four LED digits stay lit, and a single orange button on the printed case adjusts their brightness.'],base+'Clock-C3','open'],
 ['Mini Ruler','mini-ruler.png',['Thước cuộn 1 m · In 3D','1 m tape measure · 3D print'],['Mình thiết kế vỏ thước bỏ túi với nắp tháo rời để có thể thay phần thân mà vẫn dùng lại nắp cũ. Video mô phỏng cho thấy cách hai phần khớp với nhau.','I designed a pocket tape measure with a removable lid so the body can be replaced independently. The rotating view shows how the two parts fit together.']]
 ];
 // Details stay out of the compact cards and the featured carousel.
@@ -58,12 +59,18 @@ const notes={
   ['Theo dõi bản in','Monitor a print','DeskBuddy kết nối với Klipper qua Moonraker để hiển thị lớp đang in, nhiệt độ và thời gian còn lại. Bạn có thể tạm dừng hoặc tiếp tục ngay trên màn hình cảm ứng.','DeskBuddy connects to Klipper through Moonraker to show layer number, temperatures and time remaining. Pause or resume a print from the touchscreen.'],
   ['Phần cứng và giao diện','Hardware and interface','Firmware dùng LVGL trên ESP32 CYD JC2432W328C với màn hình 320 × 240. Khi chuyển sang GOFA, thiết bị nhận chỉ dẫn đường từ điện thoại qua Bluetooth LE.','The firmware uses LVGL on an ESP32 CYD JC2432W328C with a 320 × 240 display. GOFA mode receives navigation cues from a phone over Bluetooth LE.']
  ],
+ 'clock-c3.png':[
+  ['Giờ Việt Nam','Vietnam time','ESP32-C3 lấy giờ qua Wi-Fi và hiển thị theo định dạng 24 giờ (UTC+7). Khi mất mạng, đồng hồ vẫn chạy đến khi mất nguồn.','The ESP32-C3 syncs over Wi-Fi and shows 24-hour time in UTC+7. Once synced, it keeps time offline as long as it has power.'],
+  ['Nút chỉnh sáng','Brightness','Nhấn nút cam để chuyển giữa các mức 0, 3, 5 và 7. Mức 0 vẫn sáng. Đồng hồ nhớ mức đã chọn sau khi thay pin.','Press the orange button to cycle through levels 0, 3, 5 and 7. The LEDs stay on at level 0. The clock remembers your setting after a battery change.'],
+  ['Vỏ in thử R1','R1 prototype','Vỏ 82 × 52 × 40 mm chứa màn hình HT105 TM1637 0,36″ và khay ba pin AAA. Tháo hai vít ở nắp sau để thay pin.','The 82 × 52 × 40 mm case holds a 0.36″ HT105 TM1637 display and three AAA batteries. Remove the two rear screws to replace the batteries.'],
+  ['Trước khi lắp','Before assembly','Bản thử nghiệm chưa được in lắp hoặc chạy trên bo thật. Hãy thử màn hình ở 3,3 V và in miếng kiểm tra HT105 trước khi in cả vỏ.','The prototype has yet to be printed or tested on hardware. Test the display at 3.3 V and print the HT105 fit gauge before printing the entire case.']
+ ],
  'mini-ruler.png':[
   ['Kích thước lắp ráp','Assembled dimensions','Vỏ 35 × 35 × 11,4 mm chứa thước cuộn dài 1 m. Lỗ ở góc vỏ dùng để luồn khoen móc khóa.','The 35 × 35 × 11.4 mm case holds a 1 m tape. A hole in the corner takes a key ring.'],
   ['Liên kết nắp và thân','How the lid fits','Nắp V3 có hai trụ Ø5,00 mm với lỗ mồi Ø1,70 mm. Hai bệ Ø5,20 mm trên thân V6 định vị trụ trước khi siết hai vít M2 × 6.','The V3 lid has two 5.00 mm diameter bosses with 1.70 mm pilot holes. The matching 5.20 mm seats in the V6 body locate the bosses before the two M2 × 6 screws are tightened.'],
   ['Tận dụng nắp đã in','Reuse an existing lid','Nếu đã có nắp V3, bạn chỉ cần in thân V6. Video cho thấy vị trí hai trụ khi nắp tách khỏi thân.','If you already have the V3 lid, print only the V6 body. The video shows where the two bosses sit as the lid lifts off.']
  ]
 };
-const paths={'game.png':'projects/aley','deskbuddy-r10.png':'projects/deskbuddy','mini-ruler.png':'projects/mini-ruler'};
+const paths={'game.png':'projects/aley','deskbuddy-r10.png':'projects/deskbuddy','clock-c3.png':'projects/clock-c3','mini-ruler.png':'projects/mini-ruler'};
 for(const app of apps)paths[app.repo]='apps/'+app.repo.toLowerCase();
 if(typeof module!=='undefined')module.exports={base,apps,projects,introductions,notes,paths};

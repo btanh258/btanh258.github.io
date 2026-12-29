@@ -1,0 +1,21 @@
+.clock .media{background:#737b7b}
+.clock .album #zoom{padding:0}
+#load-clock[hidden]{display:none}
+@media(max-width:780px){.clock .album #zoom{height:auto;aspect-ratio:10/7}}
+.clock .album #zoom img{width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
+#viewer p+p{margin-top:12px;color:var(--secondary);font-size:14px}
+#viewer .turntable{align-self:start;background:#e9eeeb}
+#viewer .turn-stage{aspect-ratio:1.5;isolation:isolate}
+#viewer .turn-stage img,#viewer canvas{position:absolute;width:100%;height:100%;object-fit:cover}
+#viewer .turn-stage img{z-index:-1}
+#viewer .turn-stage button{bottom:5%;border:1px solid #ffffffa8}
+#viewer canvas{touch-action:none}
+#viewer .turn-controls{display:grid;grid-template-columns:repeat(4,1fr);padding:10px 8px;gap:6px}
+#viewer .turn-controls[hidden],#note:empty{display:none}
+#viewer .turn-controls button{min-width:0;font-size:14px;line-height:1.3}
+#viewer button[aria-pressed=true]{background:#006e66;color:white}
+#note{color:var(--secondary);background:var(--surface);text-align:center;padding:6px 14px 14px;font-size:14px}
+@media(max-width:540px){
+ #viewer .turn-controls{grid-template-columns:1fr 1fr}
+ #viewer .turn-stage{aspect-ratio:1.28}
+}

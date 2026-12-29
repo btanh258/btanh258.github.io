@@ -2,6 +2,10 @@
 
 The Studio Pages workflow runs on main pushes, manual dispatch and at 00:23, 06:23, 12:23 and 18:23 UTC. Only its static artifact is deployed. Generated files in Git are a snapshot for preview. Scheduled deployments never commit back to the repository.
 
+## Clock-C3
+
+The release links in .github/clock.cjs are pinned to v1.0.0-rc.1, a pre-release with the R1 case. When updating, check both ZIPs and the fit notes. The gallery uses the public Demo renders. The viewer adapts design/view.js and loads the public display mesh only on request. To regenerate assets/clock-c3/scene.js from the matching Xoay-3D.html release asset, make three@0.180.0 and esbuild@0.25.12 available to Node and run `node .github/clock-model.cjs path/to/Xoay-3D.html`. Normal site builds use the committed module. Keep Wi-Fi configuration and compiled firmware out of the site.
+
 ## Refresh locally
 
 From a clean checkout with GitHub CLI authenticated, Python 3 and Node.js, run `python .github/sync.py`, then `node .github/build.cjs` and `python .github/package.py _site`. The last command expects a new output directory and checks local HTML links against the tracked public files. Skip sync to rebuild offline. The catalog in assets/catalog.js supplies the home page dialogs and product pages. Add English release summaries by matching tags in .github/build.cjs. Unknown versions show excerpts from the original release notes.
