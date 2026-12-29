@@ -13,3 +13,11 @@ Downloads count installer and archive files on stable releases, including older 
 Use python .github/previews.py with Pillow installed when changing the five source PNGs. Commit assets/preview and .github/previews.json along with the new originals. CI also encodes any image refreshed during a release sync. Additional screenshots in assets/gallery come from the app documentation, including ScreenShotTool commit dc2b505f. Keep their captions and order in .github/gallery.cjs. The DeskBuddy angles use the original project renders.
 
 The turntables were rendered locally from the Mini Ruler V6 body and V3 lid and the DeskBuddy R10 shell, display frame and rear cover. Each contains 36 angles in row-major order, 6 columns, 640 × 480 per frame. Publish only rendered images and video. Keep manufacturing files outside the repository.
+
+## DeskBuddy USB installer
+
+USB is a reviewed, pinned set of four images. Scheduled release metadata and the Web OTA download follow Latest separately. Never substitute a bare app image at address zero. Validate new hardware and partition changes before updating the tag, digest pins and NOTICE. For v2.8.4 the upstream signed firmware.bin is unchanged. Its SHA-256 matches the GitHub release digest.
+
+For the JC2432W328C boot files use platformio/espressif32 8.0.0 with esp32dev and Arduino 3.3.12. Generate bootloader.bin (DIO 40 MHz 4 MB) and partitions.bin from the release partitions.csv. Use tools/partitions/boot_app0.bin from the corresponding Arduino framework. Do not include local config, private keys or a dump of the device. The four writes target 0x1000, 0x8000, 0xe000 and 0x10000. NVS is outside these ranges. The upstream browser module is @espressif/esptool-js 0.8.3 bundle.js, SHA-256 c2e3f3797d9f4f7b070d089ed7f9b07fa0caf87ab50cf284ea9aeeac40efca3d.
+
+Run node .github/build.cjs, then python .github/package.py _site with new files tracked. Serve the output on localhost or HTTPS. In both languages check cancellation, a browser without Web Serial, SHA-256 failure, chip and flash size mismatch, write verification and a cold boot on a spare JC2432W328C before claiming hardware validation.
