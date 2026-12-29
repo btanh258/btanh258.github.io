@@ -11,7 +11,7 @@
   let busy = false;
 
   function say(message, state = 'ready') {
-    status.textContent = message;
+    status.querySelector('span').textContent = message;
     status.dataset.state = state;
   }
   if (!window.isSecureContext || !/^https?:$/.test(location.protocol)) {
@@ -46,7 +46,7 @@
     const uno = [0x2341,0x2a03].includes(vid) && [1,0x43].includes(pid);
     const bridge = {'1A86:7523':'CH340', '10C4:EA60':'CP210x','0403:6001':'FT232'}[id];
     const name = uno ? 'Arduino Uno' : 'USB Serial' + (bridge ? ' · ' + bridge : '');
-    return {id:'USB ' + id, name, blocked:uno};
+    return {id:'USB ' + id, name, uno, blocked:uno};
   }
 
   function mark(candidate) {
@@ -93,7 +93,7 @@
       radio.onchange = () => mark(candidate);
       row.className = 'usb-row';
       const icon = pick.querySelector('svg').cloneNode(true);
-      if (info.name === 'Arduino Uno') icon.querySelector('path').setAttribute('d',
+      if (info.uno) icon.querySelector('path').setAttribute('d',
         'M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3ZM12 12C9 7 5 9 5 12s4 5 7 0 7-3 7 0-4 5-7 0Z');
       title.textContent = info.name;
       const duplicate = candidates.some(other => other !== candidate && identify(other).id === info.id);
@@ -171,9 +171,26 @@
     state.textContent = text;
     state.toggleAttribute('data-live', connected);
   }
+  function field(id, value = '') {
+    const node = el('#usb-' + id);
+    node.textContent = value;
+    node.closest('.usb-spec > div').hidden = !value;
+  }
+  function compatibility(outcome) {
+    device.dataset.result = outcome;
+    const passed = outcome === 'passed';
+    const blocked = outcome === 'blocked';
+    if (blocked) live(t('Không tương thích','Incompatible'));
+    match.parentElement.hidden = blocked || !outcome;
+    match.toggleAttribute('data-match',passed);
+    match.querySelector('span').textContent = passed ?
+      t('Đạt kiểm tra chip và flash','Chip and flash checks passed') : t('Chưa xác minh','Unverified');
+    el('#usb-desk').hidden = !passed;
+    el('#usb-generic').hidden = passed || !el('#usb-uno').hidden;
+  }
   function showMac(reveal = false) {
     macToggle.hidden = !mac;
-    el('#usb-mac').textContent = mac ? (reveal ? mac : mac.slice(0,8) + ':••:••:••') : '—';
+    field('mac', mac && (reveal ? mac : mac.slice(0,8) + ':••:••:••'));
     macToggle.setAttribute('aria-pressed', String(reveal));
     macToggle.textContent = reveal ? t('Ẩn','Hide') : t('Hiện','Show');
   }
@@ -193,8 +210,10 @@
     conceal();
     el('#usb-name').textContent = info.name;
     el('#usb-id').textContent = info.id;
-    match.removeAttribute('data-match');
-    match.textContent = el('#usb-chip').textContent = el('#usb-size').textContent = '—';
+    el('#usb-uno').hidden = !info.uno;
+    field('chip');
+    field('size');
+    compatibility('');
     log(info.name + ' ' + info.id);
     return info;
   }
@@ -221,7 +240,7 @@
     el('#flash-download').hidden = false;
     mac = '';
     showMac();
-    live(t('Đã ngắt kết nối','Disconnected'));
+    if (device.dataset.result !== 'blocked') live(t('Đã ngắt kết nối','Disconnected'));
   }
   async function disconnect(message, error = false) {
     if (!session || busy) return;
@@ -267,9 +286,12 @@
     const info = prepare(candidate);
     section.scrollIntoView({block:'start', behavior:'instant'});
     if (info.blocked) {
-      live(t('Chưa kết nối','Not connected'));
-      match.textContent = t('Không tương thích','Incompatible');
-      report(info.name + t(' không tương thích với DeskBuddy. Chưa mở cổng USB.', ' is incompatible with DeskBuddy. Port not opened.'), 'error');
+      compatibility('blocked');
+      report(info.uno ?
+        t('Đã nhận diện Arduino Uno qua USB. Hãy chọn bo ESP32 của DeskBuddy. Trang chưa mở cổng.',
+          'Arduino Uno detected via USB. Choose the DeskBuddy ESP32 board. The port was not opened.') :
+        t('Hãy chọn cổng USB của DeskBuddy. Trang chưa mở cổng.',
+          'Choose the DeskBuddy USB port. The port was not opened.'), 'error');
       pick.hidden = false;
       return;
     }
@@ -290,7 +312,7 @@
       guard(s);
       const chip = loader.chip;
       if (chip?.CHIP_NAME) {
-        el('#usb-chip').textContent = chip.CHIP_NAME;
+        field('chip', chip.CHIP_NAME);
         s.detected = true;
       }
       if (chip?.CHIP_NAME !== 'ESP32' || loader.secureDownloadMode) {
@@ -305,7 +327,7 @@
         throw Error(phase);
       }
       const model = await chip.getChipDescription(loader);
-      el('#usb-chip').textContent = model || chip.CHIP_NAME;
+      field('chip', model || chip.CHIP_NAME);
       log(model || chip.CHIP_NAME);
       const address = await chip.readMac(loader);
       if (!/^([\da-f]{2}:){5}[\da-f]{2}$/i.test(address) || /^(00:){5}00$|^(ff:){5}ff$/i.test(address)) {
@@ -318,13 +340,12 @@
       await loader.runStub();
       const size = await loader.detectFlashSize();
       guard(s);
-      if (size) el('#usb-size').textContent = size.replace('MB', ' MB');
+      if (size) field('size', size.replace('MB', ' MB'));
       if (size !== '4MB') {
         phase = 'unsupported';
         throw Error(phase);
       }
-      match.textContent = t('Đạt kiểm tra chip và flash', 'Chip and flash checks passed');
-      match.setAttribute('data-match','');
+      compatibility('passed');
       live(t('Đã kết nối','Connected'),true);
       log('ESP32 · 4 MB');
       report(t('Kiểm tra mã JC2432W328C và màn hình ST7789 trên bo trước khi nạp.',
@@ -338,7 +359,7 @@
         'Disconnected after 3 minutes idle. Nothing written.')), 180000);
     } catch {
       progress.hidden = true;
-      match.textContent = phase === 'unsupported' ? t('Không tương thích','Incompatible') : t('Chưa xác minh','Unverified');
+      compatibility(phase === 'unsupported' ? 'blocked' : 'unknown');
       report(errors[phase], 'error');
       await release(s,true);
     }
@@ -419,8 +440,7 @@
     } catch {
       if (phase !== 'restart') progress.hidden = true;
       if (phase === 'unsupported' || phase === 'changed') {
-        match.removeAttribute('data-match');
-        match.textContent = t('Chưa xác minh', 'Unverified');
+        compatibility(phase === 'unsupported' ? 'blocked' : 'unknown');
       }
       report(phase === 'restart' ? errors.restart + ' (' + elapsed() + ')' : errors[phase], phase === 'restart' ? 'done' : 'error');
     } finally {

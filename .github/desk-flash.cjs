@@ -28,19 +28,21 @@ module.exports = ({t, icon, binary, repo, esc, assets}) => `
   <div class="flash-controls">
     <div id="flash-start"><p><strong>JC2432W328C · ST7789</strong></p>
     <p>${t('Dùng Chrome hoặc Edge trên máy tính. Cắm cáp USB truyền dữ liệu và đóng các ứng dụng đang dùng cổng nối tiếp.','Use desktop Chrome or Edge. Connect a USB data cable and close other apps using the serial port.')}</p></div>
-    <p id="flash-status" role="status" aria-atomic="true">${t('Đang kiểm tra trình duyệt…','Checking browser support…')}</p>
+    <p id="flash-status" role="status" aria-atomic="true">${icon('warning')}<span>${t('Đang kiểm tra trình duyệt…','Checking browser support…')}</span></p>
     <div id="flash-device" hidden>
       <div class="device-head">
-       <img src="${assets}deskbuddy-r10.webp" alt="" width="74" height="74">
+       <img id="usb-uno" src="${assets}desk-flash/uno.jpg" alt="" width="96" height="72" hidden>
+       <img id="usb-desk" src="${assets}deskbuddy-r10.webp" alt="" width="74" height="74" hidden>
+       <span id="usb-generic">${icon('usb')}</span>
        <div><strong id="usb-name"></strong><p id="usb-id"></p></div>
        <span id="usb-state"></span>
       </div>
       <dl class="usb-spec">
-       <div><dt>Chip</dt><dd id="usb-chip"></dd></div>
-       <div><dt>${t('Bộ nhớ flash','Flash memory')}</dt><dd id="usb-size"></dd></div>
-       <div><dt>${t('Địa chỉ MAC','MAC address')}</dt><dd><span id="usb-mac"></span> <button id="mac-toggle" hidden aria-pressed="false"></button></dd></div>
+       <div hidden><dt>Chip</dt><dd id="usb-chip"></dd></div>
+       <div hidden><dt>${t('Bộ nhớ flash','Flash memory')}</dt><dd id="usb-size"></dd></div>
+       <div hidden><dt>${t('Địa chỉ MAC','MAC address')}</dt><dd><span id="usb-mac"></span> <button id="mac-toggle" hidden aria-pressed="false"></button></dd></div>
        <div><dt>${t('Bản firmware USB','Target firmware')}</dt><dd>DeskBuddy ${tag} · ${mb.toLocaleString(t('vi-VN','en-GB'),{maximumFractionDigits:2})} MB</dd></div>
-       <div><dt>${t('Tương thích','Compatibility')}</dt><dd id="usb-match"></dd></div>
+       <div hidden><dt>${t('Tương thích','Compatibility')}</dt><dd id="usb-match">${icon('passed')}<span></span></dd></div>
       </dl>
     </div>
     <progress hidden max="100" value="0" aria-label="${t('Tiến độ nạp','Flash progress')}"></progress>

@@ -33,9 +33,24 @@
 #install #usb-id{font-size:13px;font-variant-numeric:tabular-nums}
 #usb-state{margin-left:auto;color:var(--secondary);font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
 #usb-state::before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}
-#usb-state[data-live],#install #usb-match[data-match]{color:var(--brand)}
-#install .usb-spec>div{display:grid;grid-template-columns:35% minmax(0,1fr);gap:4%;padding:11px 0;border-top:1px solid var(--line);align-items:center}
-#install .usb-spec>div:last-child{padding-bottom:0}
+#usb-state[data-live]{color:var(--brand)}
+#usb-generic{display:grid;place-items:center;background:var(--wash);color:var(--brand);width:64px;height:64px;border-radius:14px}
+#usb-generic svg{width:30px;height:30px}
+.device-head #usb-uno{width:96px;height:72px;object-fit:cover;border-radius:11px}
+#flash-status svg,#usb-match svg{display:none}
+#flash-status[data-state=error],#install #usb-match[data-match]{display:flex;align-items:flex-start;gap:8px}
+#flash-status[data-state=error] svg,#usb-match[data-match] svg{display:block;flex:none;margin-top:2px}
+#flash-device[data-result=blocked] #usb-state{color:#b42330}
+:root[data-theme=dark] #flash-device[data-result=blocked] #usb-state{color:#ff939c}
+#install #usb-match[data-match]{color:#11733d}
+:root[data-theme=dark] #install #usb-match[data-match]{color:#73e1a3}
+@media(max-width:550px){
+ .device-head #usb-uno{width:76px;height:57px}
+ #usb-generic{width:54px;height:54px}
+ #flash-device[data-result=blocked] #usb-state{flex-basis:100%}
+}
+#install .usb-spec>div:not([hidden]){display:grid;grid-template-columns:35% minmax(0,1fr);gap:4%;padding:11px 0;border-top:1px solid var(--line);align-items:center}
+#install .usb-spec>div:not(:has(~ div:not([hidden]))){padding-bottom:0}
 #install .usb-spec dt{font-weight:400;color:var(--secondary);font-size:14px}
 #install .usb-spec dd{font-size:14px;font-weight:600;color:var(--ink)}
 #install #mac-toggle{font-size:13px;min-height:32px;padding:0 7px;text-decoration:underline;text-underline-offset:3px}
