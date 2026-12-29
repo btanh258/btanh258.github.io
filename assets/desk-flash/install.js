@@ -2,24 +2,32 @@
   const section = document.querySelector('#install');
   const el = selector => section.querySelector(selector);
   const pick = el('#flash-pick'), write = el('#flash-write'), cancel = el('#flash-cancel');
-  const review = el('#flash-review'), check = el('input'), progress = el('progress');
+  const review = el('#flash-review'), check = el('#flash-review input[type=checkbox]'), progress = el('progress');
   const status = el('#flash-status');
   const language = document.documentElement.lang;
   const t = (vi, en) => language === 'en' ? en : vi;
   const assets = new URL('.', document.currentScript.src);
   const images = JSON.parse(section.dataset.images);
+  const product = section.dataset.product;
+  const clock = product === 'Clock-C3';
+  const target = clock ? 'ESP32-C3' : 'ESP32';
+  const ssid = el('#wifi-name'), password = el('#wifi-pass');
   let busy = false;
 
   function say(message, state = 'ready') {
     status.querySelector('span').textContent = message;
     status.dataset.state = state;
   }
+  if (clock ? !ssid || !password || images[0][1] !== 0 : product !== 'DeskBuddy' || images[0][1] !== 0x1000) {
+    say(t('Bộ nạp chưa đồng bộ. Vui lòng tải lại trang.', 'Installer mismatch. Please reload the page.'), 'error');
+    return;
+  }
   if (!window.isSecureContext || !/^https?:$/.test(location.protocol)) {
     say(t('Mở trang qua HTTPS hoặc localhost để nạp USB.', 'Open this page over HTTPS or localhost for USB installation.'));
     return;
   }
   if (!navigator.serial?.requestPort) {
-    say(t('Trình duyệt này chưa hỗ trợ Web Serial. Bạn vẫn có thể tải tệp BIN để cập nhật qua Wi-Fi.',
+    say(clock ? t('Trình duyệt này chưa hỗ trợ Web Serial. Hãy mở bằng Chrome hoặc Edge trên máy tính, hoặc tải mã nguồn ZIP.', 'Web Serial is unavailable. Use desktop Chrome or Edge, or download the source ZIP.') : t('Trình duyệt này chưa hỗ trợ Web Serial. Bạn vẫn có thể tải tệp BIN để cập nhật qua Wi-Fi.',
           'Web Serial is unavailable here. You can still download the BIN to update over Wi-Fi.'));
     return;
   }
@@ -45,7 +53,7 @@
     const id = hex(vid) + ':' + hex(pid);
     const uno = [0x2341,0x2a03].includes(vid) && [1,0x43].includes(pid);
     const bridge = {'1A86:7523':'CH340', '10C4:EA60':'CP210x','0403:6001':'FT232'}[id];
-    const name = uno ? 'Arduino Uno' : 'USB Serial' + (bridge ? ' · ' + bridge : '');
+    const name = uno ? 'Arduino Uno' : id === '303A:1001' ? 'Espressif USB Serial/JTAG' : 'USB Serial' + (bridge ? ' · ' + bridge : '');
     return {id:'USB ' + id, name, uno, blocked:uno};
   }
 
@@ -71,8 +79,8 @@
     next.disabled = false;
     if (!candidates.length) {
       add.hidden = true;
-      empty.textContent = t('Cắm DeskBuddy bằng cáp USB truyền dữ liệu. Chọn cổng vừa xuất hiện trong cửa sổ trình duyệt.',
-                            'Connect DeskBuddy using a USB data cable. Select the port that appears in the browser window.');
+      empty.textContent = t(`Cắm ${product} bằng cáp USB truyền dữ liệu. Chọn cổng vừa xuất hiện trong cửa sổ trình duyệt.`,
+                            `Connect ${product} using a USB data cable. Select the port that appears in the browser window.`);
       note.textContent = t('Trình duyệt sẽ xin quyền dùng cổng mới. Bạn có thể chọn lại cổng ở đây khi quyền còn hiệu lực.',
                            'Your browser will ask for permission. Authorized ports will appear here while connected.');
       ui('#usb-next span').textContent = t('Chọn cổng USB','Choose USB port');
@@ -81,8 +89,8 @@
     empty.hidden = true;
     next.disabled = true;
     ui('#usb-next span').textContent = t('Kết nối','Connect');
-    note.textContent = t('Chọn cổng của DeskBuddy. Nếu có nhiều cổng giống nhau, hãy rút các thiết bị khác.',
-                         'Select the DeskBuddy port. If several look alike, unplug the other devices.');
+    note.textContent = t(`Chọn cổng của ${product}. Nếu có nhiều cổng giống nhau, hãy rút các thiết bị khác.`,
+                         `Select the ${product} port. If several look alike, unplug the other devices.`);
     candidates.forEach((candidate,i) => {
       const info = identify(candidate);
       const label = document.createElement('label'), radio = document.createElement('input');
@@ -195,7 +203,38 @@
     macToggle.textContent = reveal ? t('Ẩn','Hide') : t('Hiện','Show');
   }
   macToggle.onclick = () => showMac(macToggle.getAttribute('aria-pressed') !== 'true');
+  function validNetwork() {
+    if (!clock) return true;
+    const size = value => new TextEncoder().encode(value).length;
+    const okName = ssid.value.length && size(ssid.value) <= 32 && !ssid.value.includes('\0');
+    const okPass = size(password.value) >= 8 && size(password.value) <= 63 && !password.value.includes('\0');
+    el('#wifi-help').textContent = !okName ? t('Tên Wi-Fi cần từ 1 đến 32 byte.', 'Network name must be 1–32 bytes.') :
+      !okPass ? t('Mật khẩu cần từ 8 đến 63 byte.', 'Password must be 8–63 bytes.') : '';
+    return okName && okPass;
+  }
+
+  // Match WebWifi.h. Never fetch, cache, submit or log this sector.
+  function wifiSector() {
+    const data = new Uint8Array(4096).fill(255);
+    data.fill(0, 0, 108);
+    const encoder = new TextEncoder();
+    data.set(encoder.encode('C3W1'));
+    data.set(encoder.encode(ssid.value), 4);
+    data.set(encoder.encode(password.value), 37);
+    let crc = 0xffffffff;
+    for (const byte of data.subarray(0,104)) {
+      crc ^= byte;
+      for (let n=0; n<8; n++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+    }
+    new DataView(data.buffer).setUint32(104, ~crc, true);
+    return {address:0x290000, data};
+  }
+
   function conceal() {
+    if (clock) {
+      ssid.value = password.value = '';
+      el('#wifi-help').textContent = '';
+    }
     check.checked = false;
     write.disabled = write.hidden = review.hidden = cancel.hidden = true;
   }
@@ -252,7 +291,23 @@
     pick.focus({preventScroll:true});
   }
   cancel.onclick = () => disconnect(t('Đã ngắt kết nối. Chưa ghi dữ liệu.', 'Disconnected. Nothing written.'));
-  check.onchange = () => { write.disabled = !check.checked || busy || !session?.ready; };
+  function updateReview() {
+    const valid = validNetwork();
+    write.disabled = !valid || !check.checked || busy || !session?.ready;
+  }
+  check.onchange = updateReview;
+  if (clock) ssid.oninput = password.oninput = () => {
+    check.checked = false;
+    updateReview();
+    if (session?.ready && !busy) waitForReview(session);
+  };
+  function waitForReview(s) {
+    clearTimeout(s.timeout);
+    s.timeout = setTimeout(() => {
+      if (session === s) disconnect(t('Đã ngắt sau 3 phút chờ. Chưa ghi dữ liệu.',
+        'Disconnected after 3 minutes idle. Nothing written.'), false);
+    }, 180000);
+  }
   navigator.serial.addEventListener('connect', () => { if (dialog.open) updateList(); });
   navigator.serial.addEventListener('disconnect', event => {
     if (dialog.open) updateList();
@@ -272,7 +327,8 @@
               'Connection failed. Close other serial apps, check the cable and retry using BOOT.'),
     changed:t('Không xác nhận được bo vừa chọn. Chưa ghi dữ liệu. Hãy kết nối lại.',
               'Could not confirm the selected board. Nothing written. Please reconnect.'),
-    unsupported:t('Thiết bị không tương thích. Chỉ hỗ trợ ESP32 thường với flash 4 MB.',
+    unsupported:clock ? t('Thiết bị không tương thích. Clock-C3 cần ESP32-C3 với flash 4 MB.',
+                        'Incompatible device. Clock-C3 requires an ESP32-C3 with 4 MB flash.') : t('Thiết bị không tương thích. Chỉ hỗ trợ ESP32 thường với flash 4 MB.',
                   'Incompatible device. Only classic ESP32 boards with 4 MB flash are supported.'),
     protected:t('Đã dừng trước khi ghi. Không thể xác nhận bo ở chế độ tiêu chuẩn.',
                 'Stopped before writing. Cannot confirm standard boot and flash settings.'),
@@ -282,16 +338,28 @@
               'Written and verified. Press RESET on the board to start it.')
   };
 
+  async function checkProtection(loader) {
+    const chip = loader.chip;
+    // ESP32-C3 eFuse block 0 REPEAT_DATA1/2/3, or classic ESP32 words 0/6.
+    // Reject any flash encryption count, secure boot or secure download flag.
+    const flags = clock
+      ? [[0x60008834, 7 << 18], [0x60008838, 1 << 20], [0x6000883c, 1 << 5]]
+      : [[0, 0x07f00000], [6, 0x30]];
+    for (const [offset, mask] of flags) {
+      const value = clock ? await loader.readReg(offset) : await chip.readEfuse(loader, offset);
+      if (!Number.isInteger(value) || (value & mask)) throw Error('protected');
+    }
+  }
   async function inspect(candidate) {
     const info = prepare(candidate);
     section.scrollIntoView({block:'start', behavior:'instant'});
     if (info.blocked) {
       compatibility('blocked');
       report(info.uno ?
-        t('Đã nhận diện Arduino Uno qua USB. Hãy chọn bo ESP32 của DeskBuddy. Trang chưa mở cổng.',
-          'Arduino Uno detected via USB. Choose the DeskBuddy ESP32 board. The port was not opened.') :
-        t('Hãy chọn cổng USB của DeskBuddy. Trang chưa mở cổng.',
-          'Choose the DeskBuddy USB port. The port was not opened.'), 'error');
+        t(`Đã nhận diện Arduino Uno qua USB. Hãy chọn bo ${target} của ${product}. Trang chưa mở cổng.`,
+          `Arduino Uno detected via USB. Choose the ${product} ${target} board. The port was not opened.`) :
+        t(`Hãy chọn cổng USB của ${product}. Trang chưa mở cổng.`,
+          `Choose the ${product} USB port. The port was not opened.`), 'error');
       pick.hidden = false;
       return;
     }
@@ -315,17 +383,13 @@
         field('chip', chip.CHIP_NAME);
         s.detected = true;
       }
-      if (chip?.CHIP_NAME !== 'ESP32' || loader.secureDownloadMode) {
+      if (chip?.CHIP_NAME !== target || loader.secureDownloadMode) {
         phase = 'unsupported';
         throw Error(phase);
       }
-      // Classic ESP32 only. Reject any FLASH_CRYPT_CNT or ABS_DONE flags.
-      const crypt = await chip.readEfuse(loader, 0);
-      const boot = await chip.readEfuse(loader, 6);
-      if (!Number.isInteger(crypt) || !Number.isInteger(boot) || (crypt & 0x07f00000) || (boot & 0x30)) {
-        phase = 'protected';
-        throw Error(phase);
-      }
+      phase = 'protected';
+      await checkProtection(loader);
+      phase = 'connect';
       const model = await chip.getChipDescription(loader);
       field('chip', model || chip.CHIP_NAME);
       log(model || chip.CHIP_NAME);
@@ -347,16 +411,16 @@
       }
       compatibility('passed');
       live(t('Đã kết nối','Connected'),true);
-      log('ESP32 · 4 MB');
-      report(t('Kiểm tra mã JC2432W328C và màn hình ST7789 trên bo trước khi nạp.',
+      log(target + ' · 4 MB');
+      report(clock ? t('Đã kiểm tra chip và flash. Nhập Wi-Fi rồi xác nhận đúng bo Clock-C3.',
+                       'Chip and flash checked. Enter Wi-Fi settings and confirm this is your Clock-C3.') : t('Kiểm tra mã JC2432W328C và màn hình ST7789 trên bo trước khi nạp.',
                'Check the JC2432W328C model and ST7789 display before installing.'));
       s.ready = true;
       busy = false;
       progress.hidden = true;
       cancel.hidden = review.hidden = write.hidden = false;
-      check.focus({preventScroll:true});
-      s.timeout = setTimeout(() => disconnect(t('Đã ngắt sau 3 phút chờ. Chưa ghi dữ liệu.',
-        'Disconnected after 3 minutes idle. Nothing written.')), 180000);
+      (clock ? ssid : check).focus({preventScroll:true});
+      waitForReview(s);
     } catch {
       progress.hidden = true;
       compatibility(phase === 'unsupported' ? 'blocked' : 'unknown');
@@ -379,7 +443,8 @@
 
   write.onclick = async () => {
     const s = session;
-    if (!s?.ready || s.lost || !check.checked || busy) return;
+    if (!s?.ready || s.lost || !check.checked || busy || !validNetwork()) return;
+    const network = clock ? wifiSector() : null;
     busy = true;
     clearTimeout(s.timeout);
     conceal();
@@ -399,7 +464,7 @@
       const loader = s.loader;
       await loader.changeBaud();
       guard(s);
-      if (!loader.IS_STUB || loader.chip.CHIP_NAME !== 'ESP32' || loader.secureDownloadMode ||
+      if (!loader.IS_STUB || loader.chip.CHIP_NAME !== target || loader.secureDownloadMode ||
           await loader.detectFlashSize() !== '4MB') {
         phase = 'unsupported';
         throw Error(phase);
@@ -409,6 +474,12 @@
       const currentMac = await loader.chip.readMac(loader);
       if (currentMac.toUpperCase() !== mac) throw Error(phase);
       guard(s);
+      if (network) {
+        phase = 'protected';
+        await checkProtection(loader);
+        guard(s);
+        fileArray.push(network);
+      }
       const lengths = fileArray.map(image => Math.ceil(image.data.length / 4)*4);
       const total = lengths.reduce((a,b) => a+b, 0);
       let previous = -1, currentFile = -1;
@@ -421,7 +492,8 @@
         reportProgress(index, written) {
           guard(s);
           if (currentFile !== index) {
-            log(t('Đang ghi ','Writing ') + images[index][0] + ' · 0x' + images[index][1].toString(16));
+            const name = images[index]?.[0].split('/').pop() || 'Wi-Fi';
+            log(t('Đang ghi ','Writing ') + name + ' · 0x' + fileArray[index].address.toString(16));
             currentFile = index;
           }
           const bytes = lengths.slice(0,index).reduce((sum,n) => sum+n, 0) + written;
@@ -433,9 +505,10 @@
       });
       phase = 'restart';
       progress.value = 100;
-      log(t('Đã ghi và kiểm tra 4 tệp.', 'All four images written and verified.'));
+      log(clock ? t('Đã ghi và kiểm tra firmware cùng cấu hình Wi-Fi.', 'Firmware and Wi-Fi settings written and verified.') : t('Đã ghi và kiểm tra 4 tệp.', 'All four images written and verified.'));
       await loader.after('hard_reset');
-      report(t('Đã nạp và kiểm tra 100% trong ' + elapsed() + '. Đợi DeskBuddy khởi động lại.',
+      report(clock ? t('Đã nạp và kiểm tra 100% trong ' + elapsed() + '. Chờ đồng hồ đồng bộ giờ. Nếu chưa chạy, hãy nhấn RESET.',
+                       '100% written and verified in ' + elapsed() + '. Wait for time sync. Press RESET if the clock does not start.') : t('Đã nạp và kiểm tra 100% trong ' + elapsed() + '. Đợi DeskBuddy khởi động lại.',
                '100% written and verified in ' + elapsed() + '. Wait for DeskBuddy to restart.'), 'done');
     } catch {
       if (phase !== 'restart') progress.hidden = true;
@@ -444,6 +517,7 @@
       }
       report(phase === 'restart' ? errors.restart + ' (' + elapsed() + ')' : errors[phase], phase === 'restart' ? 'done' : 'error');
     } finally {
+      network?.data.fill(0);
       await release(s, phase !== 'write' && phase !== 'restart');
     }
   };

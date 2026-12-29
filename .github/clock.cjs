@@ -7,10 +7,10 @@ module.exports=function clockPage({t,repo,icon,assets}){
  const title=t('Xoay 3D','3D view');
  const modes=[t('Nguyên bộ','Assembled'),t('Thay pin','Batteries'),t('Bên trong','Inside'),t('Bo mạch','Boards')];
  return {
-  zip,
+  zip,tag,
   head:`<link rel="stylesheet" href="${assets}clock-c3/viewer.css"><script defer src="${assets}clock-c3/viewer.js"></script>`,
   stats:`<div class="stats"><span>${t('Bản thử nghiệm','Pre-release')} · ${tag}</span><span>ZIP · ${size}</span></div>`,
-  actions:`<a href="#viewer">${icon('box')} ${title}</a><a href="#files">${t('Tệp in 3D','Print files')}</a>`,
+  actions:`<a href="#viewer">${icon('box')} ${title}</a><a href="#files">${t('Tải tệp','Downloads')}</a>`,
   viewer:`<section class="line" id="viewer"><div><h2>${title}</h2>
    <p>${t('Kéo để xoay và cuộn để thu phóng. Bấm nút cam để thử độ sáng hoặc mở nắp sau để xem khay pin.','Drag to rotate and scroll to zoom. Press the orange button to try the brightness levels or remove the back to see the batteries.')}</p>
    <p>${t('Mô hình minh họa, chưa có dây nối và mối hàn.','The model omits wires and solder joints.')}</p></div>

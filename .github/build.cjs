@@ -72,8 +72,8 @@ for(const lang of ['vi','en']) for(const [idx,p] of catalog.entries()){
  const version=r?esc(r.tag):t('Thân V6 · Nắp V3','V6 body · V3 lid');
  const size=r?.bytes?(r.bytes/1e6).toLocaleString(locale,{maximumFractionDigits:2})+' MB':'';
  const binary=r?.filename?repo+'/releases/download/'+encodeURIComponent(r.tag)+'/'+encodeURIComponent(r.filename):repo+'/releases/latest';
- const action=clock?clock.zip:mini?'#viewer':game?p.url:desk?'#install':binary;
- const label=clock?t('Tải trọn bộ','Download ZIP'):mini?t('Xoay 360°','Rotate 360°'):game?t('Chơi ngay','Play now'):desk?t('Nạp firmware','Install firmware'):r.filename?t('Tải cho Windows','Download for Windows'):t('Xem bản phát hành','View release');
+ const action=desk||clock?'#install':mini?'#viewer':game?p.url:binary;
+ const label=desk||clock?t('Nạp firmware','Install firmware'):mini?t('Xoay 360°','Rotate 360°'):game?t('Chơi ngay','Play now'):r.filename?t('Tải cho Windows','Download for Windows'):t('Xem bản phát hành','View release');
  const steps=notes[p.key].map(([vn,us,v,e])=>`<div><dt>${esc(t(vn,us))}</dt><dd>${esc(t(v,e))}</dd></div>`).join('');
  const releases=r?r.releases.map(entry=>{
   const translation=titles[p.repo][tags[p.repo].indexOf(entry.tag)];
@@ -100,17 +100,17 @@ for(const lang of ['vi','en']) for(const [idx,p] of catalog.entries()){
 <link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="vi" href="${origin}${path}"><link rel="alternate" hreflang="en" href="${origin}${path}en/">
 <meta property="og:title" content="${name} · BTA Studio"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${new URL(full,canonical).href}"><meta property="og:type" content="website">
 <link rel="icon" href="${assets}bta.svg"><link rel="stylesheet" href="${assets}product.css?v=2">
-${desk?`<link rel="stylesheet" href="${assets}desk-gallery.css?v=4"><script defer src="${assets}desk-gallery.js?v=5"></script><link rel="stylesheet" href="${assets}desk-flash/install.css?v=3"><script defer src="${assets}desk-flash/install.js?v=3"></script>`:''}
+${desk?`<link rel="stylesheet" href="${assets}desk-gallery.css?v=4"><script defer src="${assets}desk-gallery.js?v=5"></script>`:''}${desk||clock?`<link rel="stylesheet" href="${assets}desk-flash/install.css?v=4"><script defer src="${assets}desk-flash/install.js?v=4"></script>`:''}
 ${clock?clock.head:''}<script defer src="${assets}product.js?v=2"></script></head>
 <body data-root="${root}"><header><div class="wrap"><a class="brand" href="${root}index.html"><img width="33" height="33" alt="" src="${assets}bta.svg">BTA Studio</a><div class="tools"><a id="lang" href="${other}index.html" lang="${t('en','vi')}"><img width="22" alt="" src="${assets}${t('en','vi')}.svg">${t('EN','VI')}</a><button id="theme" aria-label="${t('Giao diện tối','Dark mode')}">${icon('moon')}</button></div></div></header>
 <main class="wrap">
 <div class="trail"><a href="${root}index.html#${p.app?'apps':'projects'}">${icon('back')}${category}</a><button id="share" aria-live="polite">${icon('link')}<span>${share}</span></button></div>
 <section class="lead ${p.app?'app':clock?'clock':desk?'desk':game?'game':'ruler'}" data-id="${p.repo||'mini'}">
 <div class="intro">${p.app?`<img class="logo" width="64" height="64" alt="" src="${assets}${p.icon}">`:''}<h1>${name}</h1>
-${stats}<p>${esc(desc)}</p><div class="actions"><a class="primary" href="${esc(action)}">${icon(desk?'usb':mini?'box':p.app||clock?'download':'external')}${label}</a>
+${stats}<p>${esc(desc)}</p><div class="actions"><a class="primary" href="${esc(action)}">${icon(desk||clock?'usb':mini?'box':p.app?'download':'external')}${label}</a>
 ${clock?clock.actions:device?`<a href="${desk?'#viewer':'#guide'}">${desk?t('Xoay vỏ 360°','360° enclosure'):t('Cách lắp ráp','Assembly')}</a>`:game?`<a href="${binary}">${t('Tải bản offline','Offline ZIP')}</a>`:`<a href="#updates">${t('Phiên bản','Releases')}</a>`}</div></div>${p.app||desk||clock?media:`<div class="media">${media}</div>`}
 </section>
-${desk?flash({t,icon,binary,repo,esc,assets})+'\n':''}<section class="line" id="guide"><div><h2>${heading}</h2>${r||clock?`<a href="${repo}">GitHub ${icon('external')}</a>`:''}</div><dl>${steps}</dl></section>
+${desk||clock?flash({t,icon,binary,repo,esc,assets,clock})+'\n':''}<section class="line" id="guide"><div><h2>${heading}</h2>${r||clock?`<a href="${repo}">GitHub ${icon('external')}</a>`:''}</div><dl>${steps}</dl></section>
 ${showcase}${viewer}${sections}
 ${r?`<p class="source">${t('Lượt tải các tệp','Downloads of')} ${game?'ZIP':desk?'BIN':'EXE, ZIP, MSI, MSIX, 7Z'} ${t('trên mọi bản phát hành ổn định của GitHub. Cập nhật','across all stable GitHub releases. Updated')} <time datetime="${updated}">${date(updated)} · ${updated.slice(11,16)} UTC</time></p>`:''}
 </main>

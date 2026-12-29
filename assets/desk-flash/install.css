@@ -102,3 +102,12 @@
  .usb-foot button{padding:0 13px}#flash-device{padding:15px}
  #install .usb-spec dt,#install .usb-spec dd{font-size:13px}#usb-state{margin:0}
 }
+
+#clock-network{margin:0 0 16px;padding:0 0 14px;min-width:0;border:0;border-bottom:1px solid var(--line)}
+#clock-network legend{font-size:17px;font-weight:700;padding:0;margin:0 0 4px}
+#clock-network .wifi-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 0}
+#clock-network .wifi-fields label{display:grid;gap:5px;margin:0;min-width:0;cursor:auto}
+#clock-network input{width:100%;min-width:0;height:44px;border-radius:10px;color:var(--ink);background:var(--paper);border:1px solid var(--secondary);padding:0 12px;margin:0;font:400 16px Be,sans-serif}
+#clock-network #wifi-help:not(:empty){margin-top:8px;color:var(--secondary);font-size:14px}
+#install[data-product=Clock-C3] img,.usb-head img{object-fit:cover}
+@media(max-width:620px){#clock-network .wifi-fields{grid-template-columns:1fr}}

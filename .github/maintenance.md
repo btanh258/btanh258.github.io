@@ -4,7 +4,13 @@ The Studio Pages workflow runs on main pushes, manual dispatch and at 00:23, 06:
 
 ## Clock-C3
 
-The release links in .github/clock.cjs are pinned to v1.0.0-rc.1, a pre-release with the R1 case. When updating, check both ZIPs and the fit notes. The gallery uses the public Demo renders. The viewer adapts design/view.js and loads the public display mesh only on request. To regenerate assets/clock-c3/scene.js from the matching Xoay-3D.html release asset, make three@0.180.0 and esbuild@0.25.12 available to Node and run `node .github/clock-model.cjs path/to/Xoay-3D.html`. Normal site builds use the committed module. Keep Wi-Fi configuration and compiled firmware out of the site.
+The release links in .github/clock.cjs are pinned to v1.0.0-rc.1, a pre-release with the R1 case. When updating, check both ZIPs and the fit notes. The gallery uses the public Demo renders. The viewer adapts design/view.js and loads the public display mesh only on request. To regenerate assets/clock-c3/scene.js from the matching Xoay-3D.html release asset, make three@0.180.0 and esbuild@0.25.12 available to Node and run `node .github/clock-model.cjs path/to/Xoay-3D.html`. Normal site builds use the committed module. Keep all personal Wi-Fi settings and any firmware built with those settings out of the site.
+
+### Clock-C3 USB installation
+
+The separate USB variant uses the public v1.0.0-rc.1 sources and an empty runtime Wi-Fi configuration. To rebuild it, run `python .github/clock-usb/build.py path/to/Clock-C3 staging-directory` with PlatformIO, platform-espressif32 8.0.0 and Arduino 3.3.12. Review the emitted files with esptool image-info for ESP32-C3 and check the partition table before replacing assets/clock-c3/usb and updating the SHA-256 pins in .github/desk-flash.cjs. The bootloader goes at 0, partition table at 0x8000, common Arduino boot_app0 at 0xe000 and application at 0x10000. NVS at 0x9000 is left intact.
+
+The browser writes a separate 4 KiB clockwifi sector at 0x290000 in the former SPIFFS region. It contains C3W1, a 33-byte SSID field, a 64-byte password field, three reserved zero bytes and the little-endian CRC32 of those 104 bytes. Credentials are plaintext on the device. Never upload a sector dump. For bench tests, disconnect the battery supply before USB, check time sync after reset, sleep and cold start, then repeat with a second test network.
 
 ## Refresh locally
 

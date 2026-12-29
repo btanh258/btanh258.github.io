@@ -1,9 +1,9 @@
-module.exports = ({t, icon, assets}) => `
+module.exports = ({t, icon, assets, product, board, image}) => `
 <template id="usb-template">
  <dialog id="usb-picker" aria-labelledby="usb-title" aria-describedby="usb-note">
   <div class="usb-head">
-   <img src="${assets}deskbuddy-r10.webp" width="76" height="76" alt="">
-   <div><h2 id="usb-title">${t('Kết nối DeskBuddy','Connect DeskBuddy')}</h2><p>JC2432W328C · ESP32 · 4 MB</p></div>
+   <img src="${assets}${image}" width="76" height="76" alt="">
+   <div><h2 id="usb-title">${t('Kết nối ','Connect ')}${product}</h2><p>${board} · 4 MB</p></div>
    <button id="usb-close" aria-label="${t('Đóng','Close')}">${icon('close')}</button>
   </div>
   <div class="usb-body">

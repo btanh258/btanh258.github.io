@@ -10,6 +10,8 @@ origin = 'https://btanh258.github.io/'
 suffixes = {'.html', '.css', '.js', '.svg', '.webp', '.png', '.woff2', '.ttf', '.ico'}
 extra = {'assets/desk-flash/' + part for part in (
     'bootloader.bin', 'partitions.bin', 'boot_app0.bin', 'firmware.bin', 'NOTICE.txt', 'uno.jpg'
+)} | {'assets/clock-c3/usb/' + part for part in (
+    'bootloader.bin', 'partitions.bin', 'firmware.bin'
 )} | {'assets/OFL.txt', 'cv/mini-ruler.mp4',
          'cv/Bach-Tuan-Anh-CV-EN.pdf', 'cv/Bach-Tuan-Anh-CV-VI.pdf'}
 files = {'index.html', 'style.css', 'studio.js'}
