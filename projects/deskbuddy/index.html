@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://btanh258.github.io/projects/deskbuddy/"><link rel="alternate" hreflang="vi" href="https://btanh258.github.io/projects/deskbuddy/"><link rel="alternate" hreflang="en" href="https://btanh258.github.io/projects/deskbuddy/en/">
 <meta property="og:title" content="DeskBuddy · BTA Studio"><meta property="og:description" content="Mình làm DeskBuddy để theo dõi máy in 3D ngay trên bàn làm việc. Cùng màn hình cảm ứng đó, bạn có thể bật đèn, xem thời tiết và hẹn giờ cho một phiên tập trung."><meta property="og:url" content="https://btanh258.github.io/projects/deskbuddy/"><meta property="og:image" content="https://btanh258.github.io/assets/deskbuddy-r10.png"><meta property="og:type" content="website">
 <link rel="icon" href="../../assets/bta.svg"><link rel="stylesheet" href="../../assets/product.css?v=2">
-<link rel="stylesheet" href="../../assets/desk-gallery.css?v=4"><script defer src="../../assets/desk-gallery.js?v=5"></script><link rel="stylesheet" href="../../assets/desk-flash/install.css?v=1"><script defer src="../../assets/desk-flash/install.js?v=1"></script>
+<link rel="stylesheet" href="../../assets/desk-gallery.css?v=4"><script defer src="../../assets/desk-gallery.js?v=5"></script><link rel="stylesheet" href="../../assets/desk-flash/install.css?v=2"><script defer src="../../assets/desk-flash/install.js?v=2"></script>
 <script defer src="../../assets/product.js?v=2"></script></head>
 <body data-root="../../"><header><div class="wrap"><a class="brand" href="../../index.html"><img width="33" height="33" alt="" src="../../assets/bta.svg">BTA Studio</a><div class="tools"><a id="lang" href="en/index.html" lang="en"><img width="22" alt="" src="../../assets/en.svg">EN</a><button id="theme" aria-label="Giao diện tối"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button></div></div></header>
 <main class="wrap">
@@ -26,9 +26,23 @@
     <a href="https://github.com/btanh258/DeskBuddy/releases/tag/v2.8.4">Xem bản phát hành <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
   </div>
   <div class="flash-controls">
-    <p><strong>JC2432W328C · ST7789</strong></p>
-    <p>Dùng Chrome hoặc Edge trên máy tính. Cắm cáp USB truyền dữ liệu và đóng các ứng dụng đang dùng cổng nối tiếp.</p>
+    <div id="flash-start"><p><strong>JC2432W328C · ST7789</strong></p>
+    <p>Dùng Chrome hoặc Edge trên máy tính. Cắm cáp USB truyền dữ liệu và đóng các ứng dụng đang dùng cổng nối tiếp.</p></div>
     <p id="flash-status" role="status" aria-atomic="true">Đang kiểm tra trình duyệt…</p>
+    <div id="flash-device" hidden>
+      <div class="device-head">
+       <img src="../../assets/deskbuddy-r10.webp" alt="" width="74" height="74">
+       <div><strong id="usb-name"></strong><p id="usb-id"></p></div>
+       <span id="usb-state"></span>
+      </div>
+      <dl class="usb-spec">
+       <div><dt>Chip</dt><dd id="usb-chip"></dd></div>
+       <div><dt>Bộ nhớ flash</dt><dd id="usb-size"></dd></div>
+       <div><dt>Địa chỉ MAC</dt><dd><span id="usb-mac"></span> <button id="mac-toggle" hidden aria-pressed="false"></button></dd></div>
+       <div><dt>Bản firmware USB</dt><dd>DeskBuddy v2.8.4 · 1,96 MB</dd></div>
+       <div><dt>Tương thích</dt><dd id="usb-match"></dd></div>
+      </dl>
+    </div>
     <progress hidden max="100" value="0" aria-label="Tiến độ nạp"></progress>
     <div id="flash-review" hidden>
       <p>Thao tác này ghi lại bootloader, bảng phân vùng, vùng chọn bản khởi động và firmware. Hãy sao lưu cấu hình trước khi nạp.</p>
@@ -37,9 +51,10 @@
     <div class="actions">
       <button type="button" class="primary" id="flash-pick" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V3m-3 3 3-3 3 3M5 10v4l7 4m7-7v1l-7 4M4 8h2v2H4zM18 9h2v2h-2z"/></svg>Chọn cổng USB</button>
       <button type="button" class="primary" id="flash-write" hidden disabled>Nạp v2.8.4</button>
-      <button type="button" id="flash-cancel" hidden>Hủy</button>
-      <a href="https://github.com/btanh258/DeskBuddy/releases/download/v2.8.4/firmware.bin"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Tải BIN cho Web OTA</a>
+      <button type="button" id="flash-cancel" hidden>Ngắt kết nối</button>
+      <a id="flash-download" href="https://github.com/btanh258/DeskBuddy/releases/download/v2.8.4/firmware.bin"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Tải BIN cho Web OTA</a>
     </div>
+    <details id="flash-history" hidden><summary>Nhật ký nạp</summary><pre></pre></details>
     <details><summary>Đã cài DeskBuddy hoặc không thấy cổng USB?</summary>
       <p>Để cập nhật qua Wi-Fi, chọn Cài đặt → Cập nhật → Tìm bản mới trên DeskBuddy. Nếu dùng Web OTA, chọn Mở Web OTA rồi làm theo hướng dẫn trên màn hình.</p>
       <p>Nếu không thấy cổng, thử cáp dữ liệu khác hoặc kiểm tra trình điều khiển USB. Nếu không kết nối được, giữ BOOT, nhấn và thả RESET rồi thả BOOT và thử lại.</p>
@@ -47,6 +62,30 @@
     </details>
     <noscript>Bật JavaScript để dùng USB hoặc tải BIN cho Web OTA.</noscript>
   </div>
+
+<template id="usb-template">
+ <dialog id="usb-picker" aria-labelledby="usb-title" aria-describedby="usb-note">
+  <div class="usb-head">
+   <img src="../../assets/deskbuddy-r10.webp" width="76" height="76" alt="">
+   <div><h2 id="usb-title">Kết nối DeskBuddy</h2><p>JC2432W328C · ESP32 · 4 MB</p></div>
+   <button id="usb-close" aria-label="Đóng"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div class="usb-body">
+   <div class="usb-caption">
+    <strong id="usb-label">Cổng đã cấp quyền</strong>
+    <button id="usb-refresh"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7"/></svg>Làm mới</button>
+   </div>
+   <div role="radiogroup" aria-labelledby="usb-label" id="usb-ports"></div>
+   <p id="usb-empty">Đang tìm cổng…</p>
+   <button id="usb-add" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Chọn cổng USB khác</button>
+   <div class="usb-hint"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 11v5m0-9v.1"/></svg><p id="usb-note" role="status"></p></div>
+  </div>
+  <div class="usb-foot">
+   <button id="usb-back">Hủy</button>
+   <button id="usb-next" class="primary" disabled><span>Kết nối</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+ </dialog>
+</template>
 </section>
 <section class="line" id="guide"><div><h2>Thiết kế và tính năng</h2><a href="https://github.com/btanh258/DeskBuddy">GitHub <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><dl><div><dt>Vỏ in 3D</dt><dd>Mình thiết kế vỏ R10 màu vàng với mặt trước màu đen và đế GOFA tháo nhanh. Ăng-ten trang trí gắn bằng hai nam châm Ø5 × 2 mm. Khớp chữ D giữ ăng-ten đúng hướng.</dd></div><div><dt>Tại bàn làm việc</dt><dd>Vuốt giữa năm màn hình để xem chất lượng không khí, bật đèn hoặc bắt đầu một phiên tập trung. Bạn cũng có thể đặt lời nhắc nghỉ mắt và ghi số cốc nước đã uống.</dd></div><div><dt>Điều khiển nhạc</dt><dd>Khi Nest Mini phát nhạc qua Google Cast trên cùng mạng Wi-Fi, tên bài hiện phía trên đồng hồ. Chạm vào tên bài để phát, tạm dừng, chỉnh âm lượng hoặc chuyển bài nếu ứng dụng hỗ trợ.</dd></div><div><dt>Theo dõi bản in</dt><dd>DeskBuddy kết nối với Klipper qua Moonraker để hiển thị lớp đang in, nhiệt độ và thời gian còn lại. Bạn có thể tạm dừng hoặc tiếp tục ngay trên màn hình cảm ứng.</dd></div><div><dt>Phần cứng và giao diện</dt><dd>Firmware dùng LVGL trên ESP32 CYD JC2432W328C với màn hình 320 × 240. Khi chuyển sang GOFA, thiết bị nhận chỉ dẫn đường từ điện thoại qua Bluetooth LE.</dd></div></dl></section>
 <section class="line" id="screens"><div><h2>Giao diện</h2><p>ESP32 · LVGL · 320 × 240</p></div><div class="screens"><img src="../../assets/deskbuddy-2.8.4-weather.svg?v=2" loading="lazy" alt="DeskBuddy"></div></section><section class="line" id="viewer"><div><h2>Xoay 360°</h2><p>Ba phần của vỏ R10 gồm thân, khung màn hình và nắp lưng. Kéo ngang để xoay hoặc tách vỏ để xem các khớp lắp.</p></div>

@@ -16,7 +16,9 @@ for (const [i, [name, address, sha]] of parts.entries()) {
       createHash('sha256').update(data).digest('hex') !== sha) throw Error('Check USB image ' + name);
 }
 
-module.exports = ({t, icon, binary, repo, esc}) => `
+const picker = require('./desk-picker.cjs');
+const mb = fs.statSync('assets/desk-flash/firmware.bin').size / 1e6;
+module.exports = ({t, icon, binary, repo, esc, assets}) => `
 <section class="line" id="install" aria-labelledby="flash-title" data-images="${esc(JSON.stringify(parts))}">
   <div>
     <h2 id="flash-title">${t('Nạp qua USB','Install via USB')}</h2>
@@ -24,9 +26,23 @@ module.exports = ({t, icon, binary, repo, esc}) => `
     <a href="${repo}/releases/tag/${tag}">${t('Xem bản phát hành','Release notes')} ${icon('external')}</a>
   </div>
   <div class="flash-controls">
-    <p><strong>JC2432W328C · ST7789</strong></p>
-    <p>${t('Dùng Chrome hoặc Edge trên máy tính. Cắm cáp USB truyền dữ liệu và đóng các ứng dụng đang dùng cổng nối tiếp.','Use desktop Chrome or Edge. Connect a USB data cable and close other apps using the serial port.')}</p>
+    <div id="flash-start"><p><strong>JC2432W328C · ST7789</strong></p>
+    <p>${t('Dùng Chrome hoặc Edge trên máy tính. Cắm cáp USB truyền dữ liệu và đóng các ứng dụng đang dùng cổng nối tiếp.','Use desktop Chrome or Edge. Connect a USB data cable and close other apps using the serial port.')}</p></div>
     <p id="flash-status" role="status" aria-atomic="true">${t('Đang kiểm tra trình duyệt…','Checking browser support…')}</p>
+    <div id="flash-device" hidden>
+      <div class="device-head">
+       <img src="${assets}deskbuddy-r10.webp" alt="" width="74" height="74">
+       <div><strong id="usb-name"></strong><p id="usb-id"></p></div>
+       <span id="usb-state"></span>
+      </div>
+      <dl class="usb-spec">
+       <div><dt>Chip</dt><dd id="usb-chip"></dd></div>
+       <div><dt>${t('Bộ nhớ flash','Flash memory')}</dt><dd id="usb-size"></dd></div>
+       <div><dt>${t('Địa chỉ MAC','MAC address')}</dt><dd><span id="usb-mac"></span> <button id="mac-toggle" hidden aria-pressed="false"></button></dd></div>
+       <div><dt>${t('Bản firmware USB','Target firmware')}</dt><dd>DeskBuddy ${tag} · ${mb.toLocaleString(t('vi-VN','en-GB'),{maximumFractionDigits:2})} MB</dd></div>
+       <div><dt>${t('Tương thích','Compatibility')}</dt><dd id="usb-match"></dd></div>
+      </dl>
+    </div>
     <progress hidden max="100" value="0" aria-label="${t('Tiến độ nạp','Flash progress')}"></progress>
     <div id="flash-review" hidden>
       <p>${t('Thao tác này ghi lại bootloader, bảng phân vùng, vùng chọn bản khởi động và firmware. Hãy sao lưu cấu hình trước khi nạp.','This replaces the bootloader, partition table, boot selection and firmware. Back up your settings first.')}</p>
@@ -35,9 +51,10 @@ module.exports = ({t, icon, binary, repo, esc}) => `
     <div class="actions">
       <button type="button" class="primary" id="flash-pick" hidden>${icon('usb')}${t('Chọn cổng USB','Choose USB port')}</button>
       <button type="button" class="primary" id="flash-write" hidden disabled>${t('Nạp','Install')} ${tag}</button>
-      <button type="button" id="flash-cancel" hidden>${t('Hủy','Cancel')}</button>
-      <a href="${binary}">${icon('download')}${t('Tải BIN cho Web OTA','Download BIN for Web OTA')}</a>
+      <button type="button" id="flash-cancel" hidden>${t('Ngắt kết nối','Disconnect')}</button>
+      <a id="flash-download" href="${binary}">${icon('download')}${t('Tải BIN cho Web OTA','Download BIN for Web OTA')}</a>
     </div>
+    <details id="flash-history" hidden><summary>${t('Nhật ký nạp','Installation log')}</summary><pre></pre></details>
     <details><summary>${t('Đã cài DeskBuddy hoặc không thấy cổng USB?','Already installed DeskBuddy or missing a USB port?')}</summary>
       <p>${t('Để cập nhật qua Wi-Fi, chọn Cài đặt → Cập nhật → Tìm bản mới trên DeskBuddy. Nếu dùng Web OTA, chọn Mở Web OTA rồi làm theo hướng dẫn trên màn hình.','To update over Wi-Fi, choose Settings → Update → Check update on DeskBuddy. For Web OTA, select Open web OTA and follow the on-screen instructions.')}</p>
       <p>${t('Nếu không thấy cổng, thử cáp dữ liệu khác hoặc kiểm tra trình điều khiển USB. Nếu không kết nối được, giữ BOOT, nhấn và thả RESET rồi thả BOOT và thử lại.','If no port appears, try another data cable or check the USB driver. If connection fails, hold BOOT, press and release RESET, then release BOOT and retry.')}</p>
@@ -45,4 +62,5 @@ module.exports = ({t, icon, binary, repo, esc}) => `
     </details>
     <noscript>${t('Bật JavaScript để dùng USB hoặc tải BIN cho Web OTA.','Enable JavaScript for USB or download the BIN for Web OTA.')}</noscript>
   </div>
+${picker({t, icon, assets})}
 </section>`;

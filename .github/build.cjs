@@ -42,6 +42,7 @@ const tags={
 };
 const flash=require('./desk-flash.cjs');
 const icons={
+ refresh:'M21 11a9 9 0 1 0-2 7M21 4v7h-7',plus:'M12 5v14M5 12h14',info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 11v5m0-9v.1',
  usb:'M12 22V3m-3 3 3-3 3 3M5 10v4l7 4m7-7v1l-7 4M4 8h2v2H4zM18 9h2v2h-2z',
  link:'M9 15l6-6M10 7l2-2a5 5 0 017 7l-2 2M14 17l-2 2a5 5 0 01-7-7l2-2',
  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',back:'M20 12H4m7-7-7 7 7 7',
@@ -94,7 +95,7 @@ for(const lang of ['vi','en']) for(const [idx,p] of catalog.entries()){
 <link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="vi" href="${origin}${path}"><link rel="alternate" hreflang="en" href="${origin}${path}en/">
 <meta property="og:title" content="${name} · BTA Studio"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${new URL(full,canonical).href}"><meta property="og:type" content="website">
 <link rel="icon" href="${assets}bta.svg"><link rel="stylesheet" href="${assets}product.css?v=2">
-${desk?`<link rel="stylesheet" href="${assets}desk-gallery.css?v=4"><script defer src="${assets}desk-gallery.js?v=5"></script><link rel="stylesheet" href="${assets}desk-flash/install.css?v=1"><script defer src="${assets}desk-flash/install.js?v=1"></script>`:''}
+${desk?`<link rel="stylesheet" href="${assets}desk-gallery.css?v=4"><script defer src="${assets}desk-gallery.js?v=5"></script><link rel="stylesheet" href="${assets}desk-flash/install.css?v=2"><script defer src="${assets}desk-flash/install.js?v=2"></script>`:''}
 <script defer src="${assets}product.js?v=2"></script></head>
 <body data-root="${root}"><header><div class="wrap"><a class="brand" href="${root}index.html"><img width="33" height="33" alt="" src="${assets}bta.svg">BTA Studio</a><div class="tools"><a id="lang" href="${other}index.html" lang="${t('en','vi')}"><img width="22" alt="" src="${assets}${t('en','vi')}.svg">${t('EN','VI')}</a><button id="theme" aria-label="${t('Giao diện tối','Dark mode')}">${icon('moon')}</button></div></div></header>
 <main class="wrap">
@@ -104,7 +105,7 @@ ${desk?`<link rel="stylesheet" href="${assets}desk-gallery.css?v=4"><script defe
 ${stats}<p>${esc(desc)}</p><div class="actions"><a class="primary" href="${esc(action)}">${icon(desk?'usb':mini?'box':p.app?'download':'external')}${label}</a>
 ${device?`<a href="${desk?'#viewer':'#guide'}">${desk?t('Xoay vỏ 360°','360° enclosure'):t('Cách lắp ráp','Assembly')}</a>`:game?`<a href="${binary}">${t('Tải bản offline','Offline ZIP')}</a>`:`<a href="#updates">${t('Phiên bản','Releases')}</a>`}</div></div>${p.app||desk?media:`<div class="media">${media}</div>`}
 </section>
-${desk?flash({t,icon,binary,repo,esc})+'\n':''}<section class="line" id="guide"><div><h2>${heading}</h2>${r?`<a href="${repo}">GitHub ${icon('external')}</a>`:''}</div><dl>${steps}</dl></section>
+${desk?flash({t,icon,binary,repo,esc,assets})+'\n':''}<section class="line" id="guide"><div><h2>${heading}</h2>${r?`<a href="${repo}">GitHub ${icon('external')}</a>`:''}</div><dl>${steps}</dl></section>
 ${showcase}${viewer}${sections}
 ${r?`<p class="source">${t('Lượt tải các tệp','Downloads of')} ${game?'ZIP':desk?'BIN':'EXE, ZIP, MSI, MSIX, 7Z'} ${t('trên mọi bản phát hành ổn định của GitHub. Cập nhật','across all stable GitHub releases. Updated')} <time datetime="${updated}">${date(updated)} · ${updated.slice(11,16)} UTC</time></p>`:''}
 </main>

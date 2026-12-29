@@ -1,11 +1,14 @@
 #install [hidden]{display:none}
 #install strong{color:var(--ink)}
-.flash-controls>p+p{margin-top:6px}
 #install .actions{margin-top:12px;gap:6px 20px}
 #install button{font-size:15px}
 #install button:disabled{cursor:not-allowed;opacity:.62}
 #install .primary:disabled{background:#49615f}
-#install progress{display:block;width:100%;height:12px;accent-color:var(--brand);margin:12px 0}
+#install progress{display:block;width:100%;height:9px;accent-color:var(--brand);margin:16px 0}
+#install progress[value]{appearance:none;border:none;border-radius:6px;background:var(--line);overflow:hidden}
+#install progress[value]::-webkit-progress-bar{background:var(--line)}
+#install progress[value]::-webkit-progress-value{background:var(--brand);border-radius:6px}
+#install progress[value]::-moz-progress-bar{background:var(--brand)}
 #install #flash-status{color:var(--brand);font-weight:600;margin-top:16px;font-variant-numeric:tabular-nums}
 #install #flash-status[data-state=error]{color:#a43924}
 :root[data-theme=dark] #install #flash-status[data-state=error]{color:#ffa28a}
@@ -18,3 +21,69 @@
 #install summary:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:530px){#install .actions .primary{width:100%}#install .actions{justify-content:center}}
 @media(prefers-reduced-motion:reduce){html:has(#install){scroll-behavior:auto}}
+
+#flash-start p+p{margin-top:6px}
+#install #flash-status{margin-bottom:12px}
+#install #flash-start[hidden]+#flash-status{margin-top:0}
+#flash-device{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.device-head,.usb-head,.usb-caption,.usb-foot,.usb-hint,.usb-row{display:flex;align-items:center;gap:14px}
+.device-head{padding-bottom:16px;flex-wrap:wrap;gap:12px}
+.device-head img,.usb-head img{border-radius:15px;flex:none}
+.device-head strong{font-size:17px}
+#install #usb-id{font-size:13px;font-variant-numeric:tabular-nums}
+#usb-state{margin-left:auto;color:var(--secondary);font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
+#usb-state::before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}
+#usb-state[data-live],#install #usb-match[data-match]{color:var(--brand)}
+#install .usb-spec>div{display:grid;grid-template-columns:35% minmax(0,1fr);gap:4%;padding:11px 0;border-top:1px solid var(--line);align-items:center}
+#install .usb-spec>div:last-child{padding-bottom:0}
+#install .usb-spec dt{font-weight:400;color:var(--secondary);font-size:14px}
+#install .usb-spec dd{font-size:14px;font-weight:600;color:var(--ink)}
+#install #mac-toggle{font-size:13px;min-height:32px;padding:0 7px;text-decoration:underline;text-underline-offset:3px}
+#usb-mac,#flash-history pre{font-variant-numeric:tabular-nums}
+#flash-history pre{background:var(--surface);padding:14px 16px;max-height:calc(10 * 1.8 * 13px + 30px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;margin:4px 0;font:13px/1.8 Be,sans-serif}
+#flash-history+details{margin-top:2px}
+#usb-picker{width:min(94vw,528px);background:var(--surface);color:var(--ink);border-radius:23px;box-shadow:0 24px 64px #02121e55;max-height:92dvh}
+#usb-picker [hidden]{display:none}
+#usb-picker button{font-size:14px;border-radius:11px}
+#usb-picker button:disabled{opacity:.55;cursor:default}
+#usb-picker svg{flex:none}
+.usb-head{padding:26px 50px 21px 28px;position:sticky;top:0;z-index:1;background:var(--surface)}
+.usb-head h2{font-size:24px;line-height:1.25;margin:0}
+.usb-head p{font-size:13px;margin-top:6px}
+#usb-close{position:absolute;right:10px;top:9px;width:44px;color:var(--secondary)}
+#usb-close:hover,#usb-add:hover,#usb-refresh:hover{background:var(--paper)}
+.usb-body{padding:0 28px 22px}
+.usb-caption{justify-content:space-between;margin-bottom:9px;font-size:14px}
+#usb-refresh{flex:none}
+#usb-picker #usb-refresh{font-size:13px;padding:0 6px;margin-right:-6px;min-height:36px;gap:6px}
+#usb-refresh svg{width:16px}
+#usb-ports label{display:block;position:relative;cursor:pointer}
+#usb-ports label+label{margin-top:10px}
+#usb-ports input{position:absolute;opacity:0}
+.usb-row{border-radius:14px;padding:14px 16px;border:1px solid var(--line);line-height:1.5;font-size:15px;font-weight:600}
+.usb-row:hover{background:var(--paper)}
+.usb-row svg{width:26px;height:26px;color:var(--secondary)}
+.usb-row small{display:block;font-size:12.5px;font-weight:400;color:var(--secondary);margin-top:3px;font-variant-numeric:tabular-nums}
+.usb-row::after{content:"";margin-left:auto;border:1.5px solid var(--secondary);width:19px;height:19px;box-sizing:border-box;border-radius:50%;flex:none}
+#usb-ports input:checked+.usb-row{border-color:var(--brand);background:var(--wash)}
+#usb-ports input:checked+.usb-row::after{border:5.5px solid var(--brand)}
+#usb-ports input:checked+.usb-row svg{color:var(--brand)}
+#usb-ports input:focus-visible+.usb-row{outline:3px solid var(--brand);outline-offset:3px}
+#usb-add{margin:9px 0 0 -6px;padding:0 7px;gap:6px}
+.usb-hint{align-items:flex-start;gap:10px;color:var(--secondary);font-size:13px;line-height:1.65;margin-top:10px}
+.usb-hint svg{width:17px;margin-top:1px}
+#usb-empty{font-size:15px}
+.usb-foot{justify-content:flex-end;gap:10px;padding:17px 28px;background:var(--paper);border-top:1px solid var(--line)}
+.usb-foot button{padding:0 19px;min-height:45px}
+#usb-back{color:var(--ink)}
+#usb-back:hover{background:var(--surface)}
+:root[data-theme=dark] #usb-picker{--paper:#1e2d39;--surface:#16222d}
+:root[data-theme=dark] #usb-next{background:var(--brand);color:#0c3130}
+@media(max-width:550px){
+ .usb-head{padding:23px 40px 16px 18px;gap:11px}.usb-head img,.device-head img{height:54px;width:54px}
+ .usb-head h2{font-size:20px}.usb-head p{font-size:11.5px}#usb-close{right:3px;top:4px}
+ .usb-body{padding:0 18px 18px}.usb-foot{padding:14px 18px}.usb-row{padding:13px 12px;gap:10px;font-size:14px}
+ .usb-row small{font-size:11.5px}.usb-row svg{width:22px}.usb-caption{font-size:13px}
+ .usb-foot button{padding:0 13px}#flash-device{padding:15px}
+ #install .usb-spec dt,#install .usb-spec dd{font-size:13px}#usb-state{margin:0}
+}
